@@ -1043,19 +1043,6 @@
 </script>
 <script>
 (function(){
-  var el=document.getElementById('countdown'); if(!el) return;
-  var target=new Date('2027-01-29T11:11:00+08:00').getTime();
-  function pad(n){return n<10?'0'+n:''+n}
-  function tick(){
-    var d=Math.max(0,target-Date.now()), s=Math.floor(d/1000);
-    var v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
-    for(var k in v){var x=el.querySelector('[data-u="'+k+'"]'); if(x) x.textContent=k==='d'?v[k]:pad(v[k]);}
-  }
-  tick(); setInterval(tick,1000);
-})();
-</script>
-<script>
-(function(){
   var btn=document.querySelector('.menu-btn'); if(!btn) return;
   var sc=document.getElementById('scroller')||window;
   function lum(c){var m=c.match(/\d+(\.\d+)?/g); if(!m||m.length<3) return null; if(m.length>3&&+m[3]===0) return null; return (0.299*m[0]+0.587*m[1]+0.114*m[2])/255;}
