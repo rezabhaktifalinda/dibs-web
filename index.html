@@ -623,9 +623,9 @@
   <div class="pop-photo"><img src="/HOTEL.webp" alt=""><img class="pop-logo" src="/logo.svg" alt="Dibs"></div>
   <div class="pop-body">
     <button class="pop-x" type="button" aria-label="Close">&times;</button>
-    <p class="pop-eye">First drop · December</p>
+    <p class="pop-eye">First drops coming soon</p>
     <p class="pop-t" id="popt">Be first in line</p>
-    <p class="pop-d">List members get every drop 20&nbsp;minutes before everyone else.</p>
+    <p class="pop-d">List members hear first, and get every drop 20&nbsp;minutes before everyone else.</p>
     <form class="pop-form" id="popform" novalidate>
       <input type="email" id="popemail" placeholder="Email" autocomplete="email" aria-label="Email">
       <button type="submit" class="pop-btn">Call dibs</button>
@@ -654,22 +654,12 @@
 
 <section id="launch">
     <div class="inner launch-c">
-      <p class="eyebrow">Launch</p>
-      <div class="clock">December</div>
-      <p class="clock-label">2026 · Exact date soon</p>
-      <div class="countdown" id="countdown" aria-label="Time until December">
-        <div><span data-u="d">--</span><small>Days</small></div>
-        <div><span data-u="h">--</span><small>Hours</small></div>
-        <div><span data-u="m">--</span><small>Minutes</small></div>
-        <div><span data-u="s">--</span><small>Seconds</small></div>
-      </div>
-      <div class="vw-block" id="vote">
-        <p class="vw-statement">Help us pick the drop time</p>
-        <div class="vote-options">
-          <button type="button" class="vote-btn" data-choice="20:20">20:20<small></small></button>
-          <button type="button" class="vote-btn" data-choice="11:11">11:11<small></small></button>
-        </div>
-        <p class="vote-note" aria-live="polite"></p>
+      <p class="eyebrow">Drops</p>
+      <div class="clock">11:11</div>
+      <p class="clock-label">Tue. Thu. Fri. · List members get in at 10:51</p>
+      <div class="vw-block" id="droptime">
+        <p class="vw-statement">First drops coming soon</p>
+        <p class="vw-note">Join the list to get them first</p>
       </div>
     </div>
   </section>
@@ -703,7 +693,7 @@
       <p class="eyebrow">On Dibs</p>
       <ol class="idx">
         <li><span class="n">01 /</span><span><span class="cat">Feature</span></span><span class="when">Coming soon</span></li>
-        <li><span class="n">02 /</span><span><span class="cat">Dibs</span> — First drop</span><span class="when">December</span></li>
+        <li><span class="n">02 /</span><span><span class="cat">Dibs</span> — First drops</span><span class="when">Soon</span></li>
         <li><span class="n">03 /</span><span><span class="cat">Side Quest</span></span><span class="when">Coming soon</span></li>
         <li><span class="n">04 /</span><span><span class="cat">The Short List</span></span><span class="when">Coming soon</span></li>
       </ol>
@@ -808,7 +798,7 @@
 
   /* ---------- drop-time vote (one vote per browser; totals only are public) ---------- */
   (function(){
-    var root = document.getElementById('vote');
+    var root = document.getElementById('vote'); if(!root) return;
     var buttons = root.querySelectorAll('.vote-btn');
     var note = root.querySelector('.vote-note');
 
@@ -1054,7 +1044,7 @@
 <script>
 (function(){
   var el=document.getElementById('countdown'); if(!el) return;
-  var target=new Date('2026-12-01T00:00:00+08:00').getTime();
+  var target=new Date('2027-01-29T11:11:00+08:00').getTime();
   function pad(n){return n<10?'0'+n:''+n}
   function tick(){
     var d=Math.max(0,target-Date.now()), s=Math.floor(d/1000);
@@ -1102,7 +1092,7 @@
     if(!em || em.indexOf('@')<0){ m.textContent='A valid email, please.'; return; }
     var main=document.getElementById('signup'), me=document.getElementById('email');
     if(main && me){ me.value=em; if(main.requestSubmit) main.requestSubmit(); else main.dispatchEvent(new Event('submit',{cancelable:true})); }
-    m.textContent="You're on the list. See you in December."; setTimeout(close,2200);
+    m.textContent="You're on the list. We'll tell you before the first drop."; setTimeout(close,2200);
   });
 })();
 </script>
