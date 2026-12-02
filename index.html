@@ -526,6 +526,16 @@
   @media (max-width:760px){#launch .vw-statement{font-size:18px}#launch .vote-options{max-width:280px}}
   .tip{background:#E9EAD0}
   .tip .field input,.tip select{border-bottom-color:rgba(35,38,18,.3)!important}
+  /* drop timer: next-drop countdown, list early access, live and all-claimed states */
+  #launch .countdown{margin:clamp(20px,2.4vw,32px) 0 0;gap:clamp(18px,3.4vw,48px)}
+  #launch .countdown span{font-size:clamp(30px,3.6vw,52px)}
+  #launch .drop-live{display:inline-block;margin-top:clamp(20px,2.4vw,30px);padding:14px 30px;background:var(--olive);color:var(--bg);text-decoration:none;text-transform:uppercase;letter-spacing:.18em;font-size:12px}
+  #launch .drop-live:hover{background:var(--heading)}
+  #launch .drop-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--olive);margin-right:10px;vertical-align:middle;animation:dropPulse 1.4s ease-in-out infinite}
+  #launch .countdown + .vw-note{margin-top:18px}
+  #launch .vw-note a{color:inherit;text-underline-offset:3px}
+  @keyframes dropPulse{50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){#launch .drop-dot{animation:none}}
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400&display=swap" rel="stylesheet">
@@ -657,7 +667,7 @@
       <p class="eyebrow">Drops</p>
       <div class="clock">11:11</div>
       <p class="clock-label">Tue. Thu. Fri. · List members get in at 10:51</p>
-      <div class="vw-block" id="droptime">
+      <div class="vw-block" id="droptime" aria-live="polite">
         <p class="vw-statement">First drops coming soon</p>
         <p class="vw-note">Join the list to get them first</p>
       </div>
@@ -790,6 +800,43 @@
 
 </div>
 
+<script src="/drop.js"></script>
+<script>
+  /* ---------- drop timer on the front page ---------- */
+  (function(){
+    var box = document.getElementById('droptime'); if (!box || !window.DibsDrop) return;
+    var D = window.DibsDrop, last = '';
+    function cd(ms){
+      var p = D.parts(ms), short = ms < 3600e3;
+      return '<div class="countdown" role="timer">' + (short ? '' :
+        '<div><span>' + D.pad(p.d) + '</span><small>Days</small></div>' +
+        '<div><span>' + D.pad(p.h) + '</span><small>Hours</small></div>') +
+        '<div><span>' + D.pad(p.m) + '</span><small>Mins</small></div>' +
+        '<div><span>' + D.pad(p.s) + '</span><small>Secs</small></div></div>';
+    }
+    function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function render(){
+      var st = D.state(), drop = D.drop(), html;
+      if (st.kind === 'none') return;
+      var name = esc(drop.name), link = '/drops' + (D.isList() ? '?k=' + window.DIBS_LIST_KEY : '');
+      if (st.kind === 'countdown') html =
+        '<p class="vw-statement">Next drop · ' + D.dayLabel(st.open) + '</p>' + cd(st.to - D.now()) +
+        '<p class="vw-note">' + (D.isList() ? 'You\'re on the list: you get in at 10:51' : 'List members get in at 10:51 · <a href="#join">Join the list</a>') + '</p>';
+      else if (st.kind === 'list') html =
+        '<p class="vw-statement"><span class="drop-dot"></span>Live for the list</p>' + cd(st.to - D.now()) +
+        '<p class="vw-note">Opens to everyone at 11:11 · <a href="#join">Join the list</a> for the next one</p>';
+      else if (st.kind === 'live') html =
+        '<p class="vw-statement"><span class="drop-dot"></span>Live now: ' + name + '</p>' +
+        '<a class="drop-live" href="' + link + '">Call dibs</a>' +
+        '<p class="vw-note" style="margin-top:14px">A limited number. When they\'re gone, they\'re gone.</p>';
+      else html =
+        '<p class="vw-statement">All claimed</p>' +
+        '<p class="vw-note">' + (drop.next ? 'Next drop ' + esc(drop.next) + ' · ' : '') + '<a href="#join">Join the list</a> to get it 20 minutes early</p>';
+      if (html !== last){ box.innerHTML = html; last = html; }
+    }
+    render(); setInterval(render, 1000);
+  })();
+</script>
 <script>
   var SUPABASE_URL = 'https://myxrzwqsnjroqngcqopd.supabase.co';
   var ENDPOINT = SUPABASE_URL + '/rest/v1/signups';

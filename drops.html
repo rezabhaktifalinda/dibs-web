@@ -140,6 +140,9 @@
   .dz details p{margin:0 0 18px;font-size:15px;line-height:1.65}
   .dz details a{color:#737700}
   @media (max-width:860px){.dz{grid-template-columns:1fr;min-height:0}.dz .frame{position:relative;height:auto;aspect-ratio:1080/1920}.dz .frame.photo{aspect-ratio:4/5}.dz .bar{grid-template-columns:1fr auto}.dz .bar .wh{display:none}}
+  .dz .bar a.off{background:#6B6A5E;pointer-events:none;cursor:default}
+  .dz .note a{color:inherit;text-underline-offset:3px}
+  .dz .bar a .t{font-variant-numeric:tabular-nums}
 </style>
 <script src="/consent.js"></script>
 </head>
@@ -166,9 +169,9 @@
 <div class="bar">
 <div class="pr"><s>Rp 100k</s><b>Free</b></div>
 <div class="wh">Sun 22 Nov<br>6.30am · Seseh</div>
-<a href="https://docs.google.com/forms/d/e/1FAIpQLScCeOhLYcMGUTfaIK0AO-n_Ic3iPUeoj_3oYSEa4CFe1wU1ag/viewform" target="_blank" rel="noopener noreferrer">Call dibs</a>
+<a id="dropbtn" href="https://docs.google.com/forms/d/e/1FAIpQLScCeOhLYcMGUTfaIK0AO-n_Ic3iPUeoj_3oYSEa4CFe1wU1ag/viewform" target="_blank" rel="noopener noreferrer">Call dibs</a>
 </div>
-<p class="note">A limited number of spots. When they're gone, they're gone.</p>
+<p class="note" id="dropnote" aria-live="polite">A limited number of spots. When they're gone, they're gone.</p>
 <div class="txt">
 <p>Our first walk in Seseh. We meet at the beach, walk through the rice fields to Cemagi Beach hunting for colours, jump in the ocean, then end at the breakfast bar together.</p>
 <p>Mosey Club is a walking club for people who'd rather walk and talk than sit and scroll. No pace, no dress code. Come alone, it's even better, or bring your dog.</p>
@@ -189,6 +192,30 @@
   sh.addEventListener('click',function(){ set(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && m.classList.contains('open')) set(false); });
   m.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+})();
+</script>
+<script src="/drop.js"></script>
+<script>
+/* drop timer: this page's Call dibs button follows the drop in drop.js */
+(function(){
+  var D = window.DibsDrop, btn = document.getElementById('dropbtn'), note = document.getElementById('dropnote');
+  if (!D || !btn) return;
+  var last = '';
+  function hms(ms){ var p = D.parts(ms); return (p.d ? p.d + 'd&nbsp;' : '') + ((p.d || p.h) ? D.pad(p.h) + ':' : '') + D.pad(p.m) + ':' + D.pad(p.s); }
+  function render(){
+    var st = D.state(), drop = D.drop(), b, n, off = true;
+    if (st.kind === 'none'){ b = 'Closed'; n = 'This drop has closed. <a href="/#join">Join the list</a> to hear about the next one first.'; }
+    else if (st.kind === 'countdown'){ b = 'Opens in&nbsp;<span class="t">' + hms(st.to - D.now()) + '</span>'; n = 'Goes live ' + D.dayLabel(st.open) + ', 11:11. ' + (D.isList() ? 'You\'re on the list: you get in at 10:51.' : 'List members get in at 10:51. <a href="/#join">Join the list</a>.'); }
+    else if (st.kind === 'list'){ b = 'List only&nbsp;·&nbsp;<span class="t">' + hms(st.to - D.now()) + '</span>'; n = 'Live for the list now. Opens to everyone at 11:11.'; }
+    else if (st.kind === 'live'){ b = 'Call dibs'; off = false; n = 'Live now. A limited number of spots. When they\'re gone, they\'re gone.'; if (drop.claimUrl) btn.href = drop.claimUrl; }
+    else { b = 'All claimed'; n = 'All claimed. ' + (drop.next ? 'Next drop ' + drop.next + '. ' : '') + '<a href="/#join">Join the list</a> to get it 20 minutes early.'; }
+    var key = b + n + off;
+    if (key === last) return; last = key;
+    btn.innerHTML = b; btn.classList.toggle('off', off);
+    if (off){ btn.setAttribute('aria-disabled','true'); btn.setAttribute('tabindex','-1'); } else { btn.removeAttribute('aria-disabled'); btn.removeAttribute('tabindex'); }
+    note.innerHTML = n;
+  }
+  render(); setInterval(render, 1000);
 })();
 </script>
 </body>
