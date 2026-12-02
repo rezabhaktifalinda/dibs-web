@@ -531,8 +531,9 @@
   #launch.drop-on .launch-c{display:none}
   #launch.drop-on{padding:0;color:var(--bg)}
   #launch.drop-on .dropx{display:flex;position:absolute;inset:0;flex-direction:column;justify-content:flex-end;padding:var(--pad);padding-bottom:clamp(40px,7vh,88px);overflow:hidden}
-  .dropx .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-  .dropx::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(35,38,18,.35) 0%,rgba(35,38,18,.15) 35%,rgba(35,38,18,.92) 100%)}
+  .dropx .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;z-index:0}
+  .dropx::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(35,38,18,.35) 0%,rgba(35,38,18,.3) 35%,rgba(35,38,18,.95) 100%)}
+  @media (min-width:761px){.dropx::before{background:linear-gradient(90deg,rgba(35,38,18,.85) 0%,rgba(35,38,18,.55) 50%,rgba(35,38,18,.2) 100%),linear-gradient(180deg,rgba(35,38,18,0) 50%,rgba(35,38,18,.6) 100%)}}
   .dropx .in{position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto}
   .dropx .st{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.22em;font-size:clamp(11px,1vw,13px);color:#E9EAD0;margin:0}
   .dropx .st i{width:8px;height:8px;border-radius:50%;background:#C9CD5A;flex:none}
@@ -541,15 +542,13 @@
   .dropx .huge{font-size:clamp(96px,15vw,240px);line-height:.88;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:clamp(12px,1.6vw,22px) 0 0;color:var(--bg);font-weight:300}
   .dropx .huge small{font-size:.32em;letter-spacing:0;margin:0 .35em 0 .06em;color:#E9EAD0}
   .dropx .sub{text-transform:uppercase;letter-spacing:.2em;font-size:clamp(10px,.95vw,12px);color:#E9EAD0;margin:clamp(10px,1.2vw,16px) 0 0}
-  .dropx .seats{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(4px,.5vw,8px);max-width:640px;margin:clamp(22px,2.6vw,36px) 0 0}
-  .dropx .seats i{aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(250,247,239,.55)}
-  .dropx .seats i.x{background:#C9CD5A;border-color:#C9CD5A}
-  .dropx .cnt{display:flex;justify-content:space-between;max-width:640px;margin:10px 0 0;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(10px,.9vw,12px);color:#E9EAD0}
+  .dropx .cnt{display:flex;gap:clamp(28px,4vw,64px);margin:clamp(22px,2.6vw,36px) 0 0;padding-top:clamp(14px,1.6vw,20px);border-top:1px solid rgba(250,247,239,.3);max-width:640px;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(10px,.9vw,12px);color:#E9EAD0}
+  .dropx .cnt b{display:block;font-weight:300;font-size:clamp(34px,3.6vw,56px);letter-spacing:-.02em;color:var(--bg);font-variant-numeric:tabular-nums;margin-bottom:6px}
   .dropx .go{display:block;max-width:640px;margin:clamp(20px,2.4vw,32px) 0 0;padding:18px;text-align:center;text-transform:uppercase;letter-spacing:.2em;font-size:12px;text-decoration:none;color:var(--bg);border:1px solid var(--bg)}
   .dropx .go.solid{background:var(--bg);color:var(--heading)}
   .dropx .go:hover{background:var(--bg);color:var(--heading)}
   .dropx .huge.long{font-size:clamp(64px,11vw,200px)}
-  @media (max-width:760px){.dropx .seats{grid-template-columns:repeat(12,minmax(0,1fr))}.dropx .huge{font-size:26vw}.dropx .huge.long{font-size:17vw}}
+  @media (max-width:760px){.dropx .huge{font-size:26vw}.dropx .huge.long{font-size:17vw}}
   @keyframes dropPulse{50%{opacity:.25}}
   @media (prefers-reduced-motion:reduce){.dropx .st i.pulse{animation:none}}
 </style>
@@ -831,12 +830,10 @@
       if (p.h) return D.pad(p.h) + ':' + D.pad(p.m) + ':' + D.pad(p.s);
       return D.pad(p.m) + ':' + D.pad(p.s);
     }
-    function seats(drop){
+    function seats(drop, kind){
       if (!drop.spots) return '';
-      var n = drop.spots, t = Math.min(drop.taken || 0, n), h = '';
-      for (var i = 0; i < n; i++) h += '<i' + (i < t ? ' class="x"' : '') + '></i>';
-      return '<div class="seats" style="--n:' + Math.min(n, 24) + '">' + h + '</div>' +
-        '<p class="cnt"><span>' + (t ? t + ' of ' + n + ' claimed' : n + ' spots') + '</span><span>' + (t >= n ? 'All gone' : (n - t) + ' left') + '</span></p>';
+      var n = drop.spots, t = Math.min(drop.taken || 0, n);
+      return '<div class="cnt"><span><b>' + n + '</b> spots</span>' + (kind === 'countdown' ? '' : '<span><b>' + (n - t) + '</b> left</span>') + '</div>';
     }
     function render(){
       var st = D.state(), drop = D.drop();
@@ -867,8 +864,8 @@
       var head = st.kind + '|' + (drop.taken || 0);
       if (head !== lastTop){
         lastTop = head; lastTimer = '';
-        box.innerHTML = '<img class="ph" src="' + esc(drop.photo || '/CAFE.webp') + '" alt="">' +
-          '<div class="in">' + top + '<p class="nm">' + esc(drop.name) + '</p><p class="huge" role="timer"></p><p class="sub">' + sub + '</p>' + seats(drop) + go + '</div>';
+        box.innerHTML = '<img class="ph" src="' + esc(drop.photo || '/DROP_WINE.webp') + '" alt="">' +
+          '<div class="in">' + top + '<p class="nm">' + esc(drop.name) + '</p><p class="huge" role="timer"></p><p class="sub">' + sub + '</p>' + seats(drop, st.kind) + go + '</div>';
       }
       if (big !== lastTimer){ var hg = box.querySelector('.huge'); hg.innerHTML = big; hg.classList.toggle('long', big.indexOf('<small>') > -1); lastTimer = big; }
     }

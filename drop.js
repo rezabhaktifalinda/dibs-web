@@ -4,7 +4,7 @@
      name      what is dropping, as it should read on the site
      date      the drop day, YYYY-MM-DD. It goes live for the list at 10:51 and for everyone at 11:11
      claimUrl  where people call dibs (the form or checkout link)
-     photo     the photo that fills the screen on drop day, e.g. '/CAFE.webp'
+     photo     the photo that fills the screen on drop day, e.g. '/DROP_WINE.webp'
      spots     how many Dibs drop
      taken     how many are claimed so far: update it during the drop (all claimed when taken reaches spots)
      claimed   or set this to true to show All claimed straight away
@@ -55,7 +55,7 @@ window.DIBS_LIST_KEY = 'calldibs';
       name: (drop && drop.name) || 'A table worth calling',
       date: d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()),
       claimUrl: (drop && drop.claimUrl) || '#',
-      photo: (drop && drop.photo) || '/CAFE.webp',
+      photo: (drop && drop.photo) || '/DROP_WINE.webp',
       spots: (drop && drop.spots) || 24,
       taken: {countdown: 0, list: 9, live: 17, claimed: 24}[preview],
       claimed: preview === 'claimed',
