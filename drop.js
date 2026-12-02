@@ -4,7 +4,10 @@
      name      what is dropping, as it should read on the site
      date      the drop day, YYYY-MM-DD. It goes live for the list at 10:51 and for everyone at 11:11
      claimUrl  where people call dibs (the form or checkout link)
-     claimed   set to true as soon as they're all gone
+     photo     the photo that fills the screen on drop day, e.g. '/CAFE.webp'
+     spots     how many Dibs drop
+     taken     how many are claimed so far: update it during the drop (all claimed when taken reaches spots)
+     claimed   or set this to true to show All claimed straight away
      next      optional: when the next drop is, e.g. 'Thursday 11:11'
 
    Set DIBS_DROP to null when no drop is scheduled.
@@ -52,6 +55,9 @@ window.DIBS_LIST_KEY = 'calldibs';
       name: (drop && drop.name) || 'A table worth calling',
       date: d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()),
       claimUrl: (drop && drop.claimUrl) || '#',
+      photo: (drop && drop.photo) || '/CAFE.webp',
+      spots: (drop && drop.spots) || 24,
+      taken: {countdown: 0, list: 9, live: 17, claimed: 24}[preview],
       claimed: preview === 'claimed',
       next: (drop && drop.next) || 'Thursday 11:11'
     };
@@ -63,7 +69,7 @@ window.DIBS_LIST_KEY = 'calldibs';
   function state(){
     if (!drop) return {kind: 'none'};
     var open = dropTime(drop.date), listOpen = open - LIST_EARLY, t = now();
-    if (drop.claimed) return {kind: 'claimed'};
+    if (drop.claimed || (drop.spots && drop.taken >= drop.spots)) return {kind: 'claimed'};
     if (t < listOpen) return {kind: 'countdown', to: isList ? listOpen : open, open: open};
     if (t < open) return isList ? {kind: 'live', open: open} : {kind: 'list', to: open, open: open};
     return {kind: 'live', open: open};

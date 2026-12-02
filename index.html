@@ -526,16 +526,32 @@
   @media (max-width:760px){#launch .vw-statement{font-size:18px}#launch .vote-options{max-width:280px}}
   .tip{background:#E9EAD0}
   .tip .field input,.tip select{border-bottom-color:rgba(35,38,18,.3)!important}
-  /* drop timer: next-drop countdown, list early access, live and all-claimed states */
-  #launch .countdown{margin:clamp(20px,2.4vw,32px) 0 0;gap:clamp(18px,3.4vw,48px)}
-  #launch .countdown span{font-size:clamp(30px,3.6vw,52px)}
-  #launch .drop-live{display:inline-block;margin-top:clamp(20px,2.4vw,30px);padding:14px 30px;background:var(--olive);color:var(--bg);text-decoration:none;text-transform:uppercase;letter-spacing:.18em;font-size:12px}
-  #launch .drop-live:hover{background:var(--heading)}
-  #launch .drop-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--olive);margin-right:10px;vertical-align:middle;animation:dropPulse 1.4s ease-in-out infinite}
-  #launch .countdown + .vw-note{margin-top:18px}
-  #launch .vw-note a{color:inherit;text-underline-offset:3px}
+  /* drop timer, full screen: the drop's photo fills the section, huge timer, spots that fill as they're claimed */
+  #launch .dropx{display:none}
+  #launch.drop-on .launch-c{display:none}
+  #launch.drop-on{padding:0;color:var(--bg)}
+  #launch.drop-on .dropx{display:flex;position:absolute;inset:0;flex-direction:column;justify-content:flex-end;padding:var(--pad);padding-bottom:clamp(40px,7vh,88px);overflow:hidden}
+  .dropx .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .dropx::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(35,38,18,.35) 0%,rgba(35,38,18,.15) 35%,rgba(35,38,18,.92) 100%)}
+  .dropx .in{position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto}
+  .dropx .st{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.22em;font-size:clamp(11px,1vw,13px);color:#E9EAD0;margin:0}
+  .dropx .st i{width:8px;height:8px;border-radius:50%;background:#C9CD5A;flex:none}
+  .dropx .st i.pulse{animation:dropPulse 1.4s ease-in-out infinite}
+  .dropx .nm{text-transform:uppercase;font-size:clamp(20px,2.4vw,34px);letter-spacing:-.005em;line-height:1.05;margin:clamp(10px,1.2vw,16px) 0 0;color:var(--bg);font-weight:300}
+  .dropx .huge{font-size:clamp(96px,15vw,240px);line-height:.88;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:clamp(12px,1.6vw,22px) 0 0;color:var(--bg);font-weight:300}
+  .dropx .huge small{font-size:.32em;letter-spacing:0;margin:0 .35em 0 .06em;color:#E9EAD0}
+  .dropx .sub{text-transform:uppercase;letter-spacing:.2em;font-size:clamp(10px,.95vw,12px);color:#E9EAD0;margin:clamp(10px,1.2vw,16px) 0 0}
+  .dropx .seats{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(4px,.5vw,8px);max-width:640px;margin:clamp(22px,2.6vw,36px) 0 0}
+  .dropx .seats i{aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(250,247,239,.55)}
+  .dropx .seats i.x{background:#C9CD5A;border-color:#C9CD5A}
+  .dropx .cnt{display:flex;justify-content:space-between;max-width:640px;margin:10px 0 0;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(10px,.9vw,12px);color:#E9EAD0}
+  .dropx .go{display:block;max-width:640px;margin:clamp(20px,2.4vw,32px) 0 0;padding:18px;text-align:center;text-transform:uppercase;letter-spacing:.2em;font-size:12px;text-decoration:none;color:var(--bg);border:1px solid var(--bg)}
+  .dropx .go.solid{background:var(--bg);color:var(--heading)}
+  .dropx .go:hover{background:var(--bg);color:var(--heading)}
+  .dropx .huge.long{font-size:clamp(64px,11vw,200px)}
+  @media (max-width:760px){.dropx .seats{grid-template-columns:repeat(12,minmax(0,1fr))}.dropx .huge{font-size:26vw}.dropx .huge.long{font-size:17vw}}
   @keyframes dropPulse{50%{opacity:.25}}
-  @media (prefers-reduced-motion:reduce){#launch .drop-dot{animation:none}}
+  @media (prefers-reduced-motion:reduce){.dropx .st i.pulse{animation:none}}
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400&display=swap" rel="stylesheet">
@@ -663,6 +679,7 @@
   </section>
 
 <section id="launch">
+    <div class="dropx" id="dropx" aria-live="polite"></div>
     <div class="inner launch-c">
       <p class="eyebrow">Drops</p>
       <div class="clock">11:11</div>
@@ -802,37 +819,58 @@
 
 <script src="/drop.js"></script>
 <script>
-  /* ---------- drop timer on the front page ---------- */
+  /* ---------- drop timer on the front page (full screen on drop day) ---------- */
   (function(){
-    var box = document.getElementById('droptime'); if (!box || !window.DibsDrop) return;
-    var D = window.DibsDrop, last = '';
-    function cd(ms){
-      var p = D.parts(ms), short = ms < 3600e3;
-      return '<div class="countdown" role="timer">' + (short ? '' :
-        '<div><span>' + D.pad(p.d) + '</span><small>Days</small></div>' +
-        '<div><span>' + D.pad(p.h) + '</span><small>Hours</small></div>') +
-        '<div><span>' + D.pad(p.m) + '</span><small>Mins</small></div>' +
-        '<div><span>' + D.pad(p.s) + '</span><small>Secs</small></div></div>';
-    }
+    var sec = document.getElementById('launch'), box = document.getElementById('dropx');
+    if (!sec || !box || !window.DibsDrop) return;
+    var D = window.DibsDrop, lastTop = '', lastTimer = '';
     function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function timer(ms){
+      var p = D.parts(ms);
+      if (p.d) return p.d + '<small>d</small>' + D.pad(p.h) + '<small>h</small>' + D.pad(p.m) + '<small>m</small>';
+      if (p.h) return D.pad(p.h) + ':' + D.pad(p.m) + ':' + D.pad(p.s);
+      return D.pad(p.m) + ':' + D.pad(p.s);
+    }
+    function seats(drop){
+      if (!drop.spots) return '';
+      var n = drop.spots, t = Math.min(drop.taken || 0, n), h = '';
+      for (var i = 0; i < n; i++) h += '<i' + (i < t ? ' class="x"' : '') + '></i>';
+      return '<div class="seats" style="--n:' + Math.min(n, 24) + '">' + h + '</div>' +
+        '<p class="cnt"><span>' + (t ? t + ' of ' + n + ' claimed' : n + ' spots') + '</span><span>' + (t >= n ? 'All gone' : (n - t) + ' left') + '</span></p>';
+    }
     function render(){
-      var st = D.state(), drop = D.drop(), html;
-      if (st.kind === 'none') return;
-      var name = esc(drop.name), link = '/drops' + (D.isList() ? '?k=' + window.DIBS_LIST_KEY : '');
-      if (st.kind === 'countdown') html =
-        '<p class="vw-statement">Next drop · ' + D.dayLabel(st.open) + '</p>' + cd(st.to - D.now()) +
-        '<p class="vw-note">' + (D.isList() ? 'You\'re on the list: you get in at 10:51' : 'List members get in at 10:51 · <a href="#join">Join the list</a>') + '</p>';
-      else if (st.kind === 'list') html =
-        '<p class="vw-statement"><span class="drop-dot"></span>Live for the list</p>' + cd(st.to - D.now()) +
-        '<p class="vw-note">Opens to everyone at 11:11 · <a href="#join">Join the list</a> for the next one</p>';
-      else if (st.kind === 'live') html =
-        '<p class="vw-statement"><span class="drop-dot"></span>Live now: ' + name + '</p>' +
-        '<a class="drop-live" href="' + link + '">Call dibs</a>' +
-        '<p class="vw-note" style="margin-top:14px">A limited number. When they\'re gone, they\'re gone.</p>';
-      else html =
-        '<p class="vw-statement">All claimed</p>' +
-        '<p class="vw-note">' + (drop.next ? 'Next drop ' + esc(drop.next) + ' · ' : '') + '<a href="#join">Join the list</a> to get it 20 minutes early</p>';
-      if (html !== last){ box.innerHTML = html; last = html; }
+      var st = D.state(), drop = D.drop();
+      if (st.kind === 'none'){ sec.classList.remove('drop-on'); return; }
+      sec.classList.add('drop-on');
+      var list = D.isList(), link = '/drops' + (list ? '?k=' + window.DIBS_LIST_KEY : ''), top, big, sub, go;
+      if (st.kind === 'countdown'){
+        top = '<p class="st"><i></i>Next drop · ' + D.dayLabel(st.open) + '</p>';
+        big = timer(st.to - D.now());
+        sub = list ? 'You\'re on the list · you get in at 10:51' : 'List gets in at 10:51 · everyone at 11:11';
+        go = list ? '' : '<a class="go" href="#join">Join the list · get in 20 minutes early</a>';
+      } else if (st.kind === 'list'){
+        top = '<p class="st"><i class="pulse"></i>Live for the list</p>';
+        big = timer(st.to - D.now());
+        sub = 'Until it opens to everyone · 11:11';
+        go = '<a class="go" href="#join">Join the list for the next one</a>';
+      } else if (st.kind === 'live'){
+        top = '<p class="st"><i class="pulse"></i>Live now</p>';
+        big = '11:11';
+        sub = 'When they\'re gone, they\'re gone';
+        go = '<a class="go solid" href="' + link + '">Call dibs</a>';
+      } else {
+        top = '<p class="st"><i></i>All claimed</p>';
+        big = 'Gone';
+        sub = drop.next ? 'Next drop · ' + esc(drop.next) : 'See you at the next one';
+        go = '<a class="go" href="#join">Join the list · get the next one 20 minutes early</a>';
+      }
+      var head = st.kind + '|' + (drop.taken || 0);
+      if (head !== lastTop){
+        lastTop = head; lastTimer = '';
+        box.innerHTML = '<img class="ph" src="' + esc(drop.photo || '/CAFE.webp') + '" alt="">' +
+          '<div class="in">' + top + '<p class="nm">' + esc(drop.name) + '</p><p class="huge" role="timer"></p><p class="sub">' + sub + '</p>' + seats(drop) + go + '</div>';
+      }
+      if (big !== lastTimer){ var hg = box.querySelector('.huge'); hg.innerHTML = big; hg.classList.toggle('long', big.indexOf('<small>') > -1); lastTimer = big; }
     }
     render(); setInterval(render, 1000);
   })();
