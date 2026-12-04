@@ -106,7 +106,7 @@
   .dz{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh}
   /* left: framed image, Dibs post frame */
   .dz .frame{position:sticky;top:0;height:100vh;background:#3B7BE8;overflow:hidden}
-  .dz .frame::before{content:"";position:absolute;inset:-60px;background:url(/SIDEQUEST_01.webp) center/cover;filter:blur(36px);transform:scale(1.1)}
+  .dz .frame::before{content:"";position:absolute;inset:-60px;background:url(/sidequest-01/1.webp) center/cover;filter:blur(36px);transform:scale(1.1)}
   .dz .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   .dz .frame.photo img{object-fit:cover}
   .dz .frame .c{position:absolute;z-index:2;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#FAF7EF;mix-blend-mode:difference}
@@ -144,6 +144,15 @@
   .dz .note a{color:inherit;text-underline-offset:3px}
   .dz .bar a .t{font-variant-numeric:tabular-nums}
 
+
+  /* ---------- slide gallery ---------- */
+  .gal .track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;z-index:1;outline:0}
+  .gal .track::-webkit-scrollbar{display:none}
+  .dz .frame.gal .track img{position:relative;inset:auto;flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
+  .gal .nav{position:absolute;top:50%;z-index:3;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:rgba(250,247,239,.85);color:#232612;font-size:26px;line-height:1;cursor:pointer;transition:opacity .2s}
+  .gal .prev{left:16px}.gal .next{right:16px}
+  .gal .nav[disabled]{opacity:0;pointer-events:none}
+  @media (hover:none){.gal .nav{display:none}}
   /* ---------- booking form ---------- */
   .bk{margin-top:40px;max-width:520px}
   .bk fieldset{border:0;padding:0;margin:0 0 34px}
@@ -203,10 +212,9 @@
   <div class="menu-foot"><a href="https://instagram.com/dibs.bali" target="_blank" rel="noopener noreferrer">Instagram</a></div>
 </nav>
 <main class="dz">
-<div class="frame photo" id="frame">
-<img src="/SIDEQUEST_01.webp" alt="Mosey Club walking through the jungle in Ubud">
-<span class="c tl">Mosey Club</span><span class="c tr">Sidequest 01</span>
-<span class="c bl">Sun 13 Dec</span><span class="c br">Ubud</span>
+<div class="frame photo gal" id="frame" aria-roledescription="carousel" aria-label="Sidequest 01 slides">
+<div class="track" id="track" tabindex="0"><img src="/sidequest-01/1.webp" alt="Sidequest 01 cover: a slow Sunday in Ubud, Sun 13 Dec, with the class schedule and Mosey Club prices" width="1080" height="1350"><img src="/sidequest-01/2.webp" alt="Morning Flow Yoga, 07.00 to 08.30, with Miming and Mang Edi" width="1080" height="1350" loading="lazy"><img src="/sidequest-01/3.webp" alt="Floating Sound Healing, 08.00 to 09.00, by Blissfull Wellness" width="1080" height="1350" loading="lazy"><img src="/sidequest-01/4.webp" alt="Mat Pilates, 09.00 to 10.00, by Lumera Studio" width="1080" height="1350" loading="lazy"><img src="/sidequest-01/5.webp" alt="Ashtanga Yoga, 09.00 to 10.30, with Iyan Barlyanta" width="1080" height="1350" loading="lazy"><img src="/sidequest-01/6.webp" alt="Beauty and Flowers, 10.30 to 13.00, with Make Over" width="1080" height="1350" loading="lazy"><img src="/sidequest-01/7.webp" alt="Bento Cake Decorating, 14.00 to 15.30, with Pendet Pastry" width="1080" height="1350" loading="lazy"><img src="/sidequest-01/8.webp" alt="Mix your classes: 1 class Rp 10.000 off, 2 classes Rp 30.000 off, 3 classes Rp 50.000 off" width="1080" height="1350" loading="lazy"></div>
+<button class="nav prev" type="button" aria-label="Previous slide">&lsaquo;</button><button class="nav next" type="button" aria-label="Next slide">&rsaquo;</button>
 </div>
 <div class="side">
 <p class="kick"><span class="chip on">Drop 002</span><span class="chip">Mosey Club × Dibs</span><span class="chip">Members price</span></p>
@@ -293,6 +301,19 @@ a.n. <b id="hold"></b>
   sh.addEventListener('click',function(){ set(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && m.classList.contains('open')) set(false); });
   m.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+})();
+</script>
+<script>
+(function(){
+  var t=document.getElementById('track'); if(!t) return;
+  var f=document.getElementById('frame'), n=t.children.length, pv=f.querySelector('.prev'), nx=f.querySelector('.next');
+  function idx(){ return Math.round(t.scrollLeft / t.clientWidth); }
+  function go(i){ t.scrollTo({left: Math.max(0, Math.min(n-1, i)) * t.clientWidth, behavior: 'smooth'}); }
+  function upd(){ var i=idx(); pv.disabled=i<=0; nx.disabled=i>=n-1; }
+  pv.addEventListener('click',function(){ go(idx()-1); }); nx.addEventListener('click',function(){ go(idx()+1); });
+  t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);} });
+  t.addEventListener('scroll',function(){ window.requestAnimationFrame(upd); },{passive:true});
+  window.addEventListener('resize',upd); upd();
 })();
 </script>
 <script>
