@@ -224,8 +224,8 @@
 <legend><i>01</i> Your details</legend>
 <label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" maxlength="80" required>
 <label class="f" for="em">Email</label><input type="email" id="em" autocomplete="email" maxlength="120" required>
-<label class="f" for="wa">WhatsApp number</label><input type="tel" id="wa" autocomplete="tel" inputmode="tel" placeholder="08…" maxlength="20" required>
-<p class="hint">We'll confirm your spot here.</p>
+<label class="f" for="wa">WhatsApp number</label><input type="tel" id="wa" autocomplete="tel" inputmode="tel" placeholder="+62 812 3456 7890" maxlength="20" required>
+<p class="hint">With your country code, like +62. We'll confirm your spot here.</p>
 </fieldset>
 
 <fieldset>
@@ -384,7 +384,7 @@ var BANK_HOLDER  = 'REZA BHAKTI FALINDA';
   form.addEventListener('submit', async function(e){
     e.preventDefault();
     var err = $('err'); err.textContent = '';
-    var name = $('nm').value.trim(), email = $('em').value.trim(), wa = $('wa').value.replace(/[^\d+]/g,'');
+    var name = $('nm').value.trim(), email = $('em').value.trim(), wa = $('wa').value.replace(/[^\d+]/g,'').replace(/^00/,'+').replace(/^0/,'+62').replace(/^62/,'+62'); if (wa && wa[0] !== '+') wa = '+' + wa;
     var mosey = form.querySelector('input[name=mosey]:checked');
     var c1 = picked('c1'), withFriend = $('fr').checked, c2 = withFriend ? picked('c2') : [], name2 = $('nm2').value.trim();
     var f = $('pf').files[0];
