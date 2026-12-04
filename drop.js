@@ -6,6 +6,8 @@
      claimUrl  where people call dibs (the form or checkout link)
      claimed   set to true as soon as they're all gone
      next      optional: when the next drop is, e.g. 'Thursday 11:11'
+     club      optional: shown top-left on the front page card, e.g. 'Mosey Club'
+     title     optional: line on the card under the photo label
      image     optional: photo for the front page card
      place     optional: short line under the name on the front page card
      closes    optional: ISO date-time after which the drop shows as closed
@@ -20,8 +22,10 @@ window.DIBS_DROP = {
   name: 'Sidequest 01',
   date: '2026-12-06',
   claimUrl: '/drops/sidequest-01',
+  club: 'Mosey Club',
+  title: 'A slow Sunday in Ubud',
   image: '/sidequest-01/tile.webp',
-  place: 'Ubud · Sun 13 Dec',
+  place: 'Kula Mani · Sun 13 Dec',
   closes: '2026-12-10T23:59:59+08:00',   // optional: after this the drop shows as closed
   claimed: false
 };
