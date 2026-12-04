@@ -6,6 +6,9 @@
      claimUrl  where people call dibs (the form or checkout link)
      claimed   set to true as soon as they're all gone
      next      optional: when the next drop is, e.g. 'Thursday 11:11'
+     image     optional: photo for the front page card
+     place     optional: short line under the name on the front page card
+     closes    optional: ISO date-time after which the drop shows as closed
 
    Set DIBS_DROP to null when no drop is scheduled.
    List members get a link with ?k=LIST_KEY (e.g. wearedibs.com/drops?k=calldibs) so they can claim from 10:51.
@@ -13,7 +16,15 @@
    To check how each state looks (phone or Mac), add one of these to the address:
      ?preview=countdown   ?preview=list   ?preview=live   ?preview=claimed
 */
-window.DIBS_DROP = null;
+window.DIBS_DROP = {
+  name: 'Sidequest 01',
+  date: '2026-12-06',
+  claimUrl: '/drops/sidequest-01',
+  image: '/sidequest-01/tile.webp',
+  place: 'Ubud · Sun 13 Dec',
+  closes: '2026-12-10T23:59:59+08:00',   // optional: after this the drop shows as closed
+  claimed: false
+};
 window.DIBS_LIST_KEY = 'calldibs';
 
 (function(){
@@ -63,7 +74,7 @@ window.DIBS_LIST_KEY = 'calldibs';
   function state(){
     if (!drop) return {kind: 'none'};
     var open = dropTime(drop.date), listOpen = open - LIST_EARLY, t = now();
-    if (drop.claimed) return {kind: 'claimed'};
+    if (drop.claimed || (drop.closes && t > Date.parse(drop.closes))) return {kind: 'claimed'};
     if (t < listOpen) return {kind: 'countdown', to: isList ? listOpen : open, open: open};
     if (t < open) return isList ? {kind: 'live', open: open} : {kind: 'list', to: open, open: open};
     return {kind: 'live', open: open};

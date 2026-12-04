@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sidequest 01: A slow Sunday in Ubud — Drops — DIBS</title>
-<meta name="description" content="Drop 002: Sidequest 01 by Mosey Club. Sun 13 Dec, Kula Mani Tennis Village, Ubud. Mix any classes at the Mosey Club price. Open till Thu 10 Dec, while spots last.">
+<title>Drops — DIBS</title>
+<meta name="description" content="Every Dibs drop: a limited number of spots at places and experiences in Bali worth your time. New drops at 11:11, list members get in 20 minutes early.">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -106,7 +106,7 @@
   .dz{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh}
   /* left: framed image, Dibs post frame */
   .dz .frame{position:sticky;top:0;height:100vh;background:#3B7BE8;overflow:hidden}
-  .dz .frame::before{content:"";position:absolute;inset:-60px;background:url(/sidequest-01/1.webp) center/cover;filter:blur(36px);transform:scale(1.1)}
+  .dz .frame::before{content:"";position:absolute;inset:-60px;background:url(/MOSEY_VOL1.webp) center/cover;filter:blur(36px);transform:scale(1.1)}
   .dz .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   .dz .frame.photo img{object-fit:cover}
   .dz .frame .c{position:absolute;z-index:2;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#FAF7EF;mix-blend-mode:difference}
@@ -144,71 +144,21 @@
   .dz .note a{color:inherit;text-underline-offset:3px}
   .dz .bar a .t{font-variant-numeric:tabular-nums}
 
-
-  /* ---------- slide gallery ---------- */
-  .gal .track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;z-index:1;outline:0}
-  .gal .track::-webkit-scrollbar{display:none}
-  .dz .frame.gal .track img{position:relative;inset:auto;flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
-  .gal .nav{position:absolute;top:50%;z-index:3;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:rgba(250,247,239,.85);color:#232612;font-size:26px;line-height:1;cursor:pointer;transition:opacity .2s}
-  .gal .prev{left:16px}.gal .next{right:16px}
-  .gal .nav[disabled]{opacity:0;pointer-events:none}
-  @media (hover:none){.gal .nav{display:none}}
-
-  /* ---------- countdown before the drop opens ---------- */
-  .soon{margin-top:40px;max-width:520px;border:1px solid #232612}
-  .soon .lab{padding:14px 16px;border-bottom:1px solid #232612;font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px}
-  .soon .clock{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:20px 8px 14px}
-  .soon .clock b{display:block;font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1;font-variant-numeric:tabular-nums;color:#232612}
-  .soon .clock small{display:block;margin-top:6px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6B6A5E}
-  .soon p{margin:0;padding:0 16px 16px;font-size:14px;line-height:1.55;color:#2E2D26}
-  .soon p a{color:#737700;text-underline-offset:3px}
-  .soon .cal{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #232612}
-  .soon .cal a{padding:15px 10px;text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#232612;text-decoration:none}
-  .soon .cal a+a{border-left:1px solid #232612}
-  .soon .cal a:hover{background:#232612;color:#FAF7EF}
-  /* ---------- booking form ---------- */
-  .bk{margin-top:40px;max-width:520px}
-  .bk fieldset{border:0;padding:0;margin:0 0 34px}
-  .bk legend{display:flex;gap:12px;align-items:baseline;width:100%;padding:0 0 12px;margin-bottom:6px;border-bottom:1px solid #232612;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#232612}
-  .bk legend i{font-style:normal;color:#737700}
-  .bk label.f{display:block;margin-top:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6B6A5E}
-  .bk input[type=text],.bk input[type=email],.bk input[type=tel]{display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-size:16px;font-weight:400;color:#232612;background:#fff;border:1px solid rgba(35,38,18,.3);border-radius:0}
-  .bk input:focus-visible{outline:2px solid #737700;outline-offset:1px}
-  .bk .hint{margin-top:8px;font-size:13px;line-height:1.5;color:#6B6A5E}
-  .bk .opt{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(35,38,18,.15);cursor:pointer;font-size:15px;line-height:1.45;color:#232612}
-  .bk .opt input{margin-top:3px;width:18px;height:18px;accent-color:#737700;flex:0 0 auto}
-  .cls{display:grid;grid-template-columns:18px 96px 1fr auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(35,38,18,.15);cursor:pointer;color:#232612}
-  .cls input{width:18px;height:18px;accent-color:#737700;align-self:center}
-  .cls .tm{font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#6B6A5E}
-  .cls .nm{font-size:16px}
-  .cls .nm small{display:block;margin-top:2px;font-size:12px;color:#6B6A5E}
-  .cls .pz{font-size:14px;font-variant-numeric:tabular-nums}
-  .cls.off{opacity:.38;cursor:not-allowed}
-  .cls.on .nm{font-weight:400}
-  .cls .lf{display:block;margin-top:3px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#737700;text-align:right}
-  .cls.full .lf{color:#A0341C}
-  .friend{margin-top:22px}
-  .tot{border:1px solid #232612}
-  .tot div{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:14px;border-bottom:1px solid rgba(35,38,18,.15);font-variant-numeric:tabular-nums}
-  .tot div:last-child{border-bottom:0;background:#232612;color:#FAF7EF;font-size:18px}
-  .tot .lbl{text-transform:uppercase;letter-spacing:.12em;font-size:12px;align-self:center}
-  .tot div:last-child .lbl{font-size:12px}
-  .bank{margin-top:16px;padding:16px;background:#E9EAD0;font-size:15px;line-height:1.7;color:#232612}
-  .bank b{font-weight:400;font-variant-numeric:tabular-nums}
-  .bank button{margin-left:8px;padding:3px 9px;font:inherit;font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:transparent;border:1px solid #232612;color:#232612;cursor:pointer}
-  .up{display:block;margin-top:12px;padding:22px 16px;border:1px dashed rgba(35,38,18,.45);text-align:center;cursor:pointer;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#232612}
-  .up input{position:absolute;width:1px;height:1px;opacity:0}
-  .up.has{border-style:solid;border-color:#737700;color:#737700}
-  .bk .err{margin-top:14px;font-size:14px;line-height:1.5;color:#A0341C;min-height:1px}
-  .bk .send{width:100%;margin-top:6px;padding:18px;font:inherit;font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:#FAF7EF;background:#737700;border:1px solid #737700;cursor:pointer}
-  .bk .send:hover{background:#232612;border-color:#232612}
-  .bk .send[disabled]{background:#6B6A5E;border-color:#6B6A5E;cursor:default}
-  .done{margin-top:40px;max-width:520px;padding:28px;border:1px solid #232612}
-  .done h2{font-size:clamp(26px,3vw,36px);color:#232612}
-  .done p{margin-top:14px;font-size:16px;line-height:1.6}
-  .done .ref{font-size:22px;letter-spacing:.08em;color:#737700}
-  .closed{margin-top:40px;padding:22px;border:1px solid #232612;font-size:15px;line-height:1.6;max-width:520px}
-  @media (max-width:520px){.cls{grid-template-columns:18px 1fr auto}.cls .tm{grid-column:2/4;order:-1;margin-bottom:-8px}}
+  /* ---------- drops list ---------- */
+  .dl{max-width:1440px;margin:0 auto;padding:clamp(28px,4vw,56px) var(--pad) 80px}
+  .dl .home img{height:clamp(30px,3.4vw,40px);width:auto;display:block}
+  .dl h1{margin:clamp(40px,6vw,80px) 0 6px;font-weight:300;text-transform:uppercase;font-size:clamp(40px,6vw,84px);line-height:.95;color:#232612}
+  .dl .sub{margin:0 0 clamp(24px,3vw,40px);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6B6A5E}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+  @media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+  .tile{position:relative;display:block;color:#FAF7EF;text-decoration:none;overflow:hidden;background:#232612}
+  .tile img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .6s ease}
+  .tile:hover img{transform:scale(1.02)}
+  .tile .ov{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:16px;padding:60px 18px 16px;background:linear-gradient(transparent,rgba(20,22,10,.6));font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.55}
+  .tile .ov span:last-child{text-align:right}
+  .tile .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#C7F24A;margin-right:7px;vertical-align:1px}
+  .dl .foot{margin-top:28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6B6A5E}
+  .dl .foot a{color:#737700}
 </style>
 <script src="/consent.js"></script>
 </head>
@@ -218,291 +168,40 @@
 <div class="menu-shade"></div>
 <nav class="menu" id="menu" aria-label="Menu">
   <button class="menu-close" type="button" aria-label="Close menu"><span></span><span></span></button>
-  <ul><li><a href="/">Front page</a></li><li><a href="/drops" aria-current="page">Drops</a></li><li><a href="/features">Features</a></li><li><span class="soon">Side Quests<small>Soon</small></span></li><li><a href="/the-short-list">The Short List<small>Soon</small></a></li><li><span class="soon">Shop<small>Soon</small></span></li><li><a href="/#join">Newsletter</a></li><li><a href="/partner">Partner with us</a></li><li><a href="/contact">Contact</a></li></ul>
+  <ul><li><a href="/">Front page</a></li><li><a href="/drops" aria-current="page">Drops</a></li><li><a href="/features">Features</a></li><li><a href="/the-short-list">The Short List<small>Soon</small></a></li><li><span class="soon">Shop<small>Soon</small></span></li><li><a href="/#join">Newsletter</a></li><li><a href="/partner">Partner with us</a></li><li><a href="/contact">Contact</a></li></ul>
   <div class="menu-cta">
     <a class="primary" href="/#join">Join the list</a>
   </div>
   <div class="menu-foot"><a href="https://instagram.com/dibs.bali" target="_blank" rel="noopener noreferrer">Instagram</a></div>
 </nav>
-<main class="dz">
-<div class="frame photo gal" id="frame" aria-roledescription="carousel" aria-label="Sidequest 01 slides">
-<div class="track" id="track" tabindex="0"><img src="/sidequest-01/1.webp" alt="Sidequest 01 cover: a slow Sunday in Ubud, Sun 13 Dec, with the class schedule and Mosey Club prices" width="1080" height="1350"><img src="/sidequest-01/2.webp" alt="Morning Flow Yoga, 07.00 to 08.30, with Miming and Mang Edi" width="1080" height="1350" loading="lazy"><img src="/sidequest-01/3.webp" alt="Floating Sound Healing, 08.00 to 09.00, by Blissfull Wellness" width="1080" height="1350" loading="lazy"><img src="/sidequest-01/4.webp" alt="Mat Pilates, 09.00 to 10.00, by Lumera Studio" width="1080" height="1350" loading="lazy"><img src="/sidequest-01/5.webp" alt="Ashtanga Yoga, 09.00 to 10.30, with Iyan Barlyanta" width="1080" height="1350" loading="lazy"><img src="/sidequest-01/6.webp" alt="Beauty and Flowers, 10.30 to 13.00, with Make Over" width="1080" height="1350" loading="lazy"><img src="/sidequest-01/7.webp" alt="Bento Cake Decorating, 14.00 to 15.30, with Pendet Pastry" width="1080" height="1350" loading="lazy"><img src="/sidequest-01/8.webp" alt="Mix your classes: 1 class Rp 10.000 off, 2 classes Rp 30.000 off, 3 classes Rp 50.000 off" width="1080" height="1350" loading="lazy"></div>
-<button class="nav prev" type="button" aria-label="Previous slide">&lsaquo;</button><button class="nav next" type="button" aria-label="Next slide">&rsaquo;</button>
+<main class="dl">
+<a class="home" href="/" aria-label="Dibs home"><img src="/DIBS_LOGO_OLIVE.svg" alt="Dibs"></a>
+<h1>Drops</h1>
+<p class="sub">A limited number of spots at places in Bali worth your time</p>
+<div class="grid2">
+<a class="tile" id="sq01" href="/drops/sidequest-01"><img src="/sidequest-01/tile.webp" alt="Rice terraces in Ubud, from above" width="1080" height="1350">
+<div class="ov"><span>Sidequest 01<br>Ubud · Sun 13 Dec</span><span id="sq01s">Opens Sun 6 Dec<br>11:11</span></div></a>
+<a class="tile" href="/walk-to-table-vol-1"><img src="/walk-to-table-vol-1-tile.webp" alt="A flower in a bottle on the grass, from Walk To Table Vol 1" width="1080" height="1350" loading="lazy">
+<div class="ov"><span>Walk To Table Vol 1<br>Seseh · Drop 001</span><span>All claimed</span></div></a>
 </div>
-<div class="side">
-<p class="kick"><span class="chip on">Drop 002</span><span class="chip">Mosey Club × Dibs</span><span class="chip">Members price</span></p>
-<h1>A slow Sunday in Ubud</h1>
-<p class="sub">Sidequest 01 · Sun 13 Dec · Kula Mani Tennis Village</p>
-<div class="txt">
-<p>A one-day festival of wellness and creativity. Mix any classes, as long as the times don't overlap, and get the Mosey Club price.</p>
-<p>1 class Rp 10k off. 2 classes Rp 30k off. 3 classes Rp 50k off. Opens Sun 6 Dec at 11:11, open till Thu 10 Dec, while spots last.</p>
-</div>
-
-<div class="soon" id="soon" hidden>
-<div class="lab"><span>Drop opens</span><span>Sun 6 Dec · 11:11</span></div>
-<div class="clock" aria-live="off"><span><b id="cd">0</b><small>Days</small></span><span><b id="ch">00</b><small>Hours</small></span><span><b id="cm">00</b><small>Min</small></span><span><b id="cs">00</b><small>Sec</small></span></div>
-<p id="soonnote">Our first Sidequest opens a few days early, so it has time to fill before Sunday 13 Dec. List members get in 20 minutes early, at 10:51. <a href="/#join">Join the list</a>.</p>
-<div class="cal"><a id="gcal" target="_blank" rel="noopener noreferrer">Google Calendar</a><a id="ical" download="dibs-sidequest-01.ics">Apple / other</a></div>
-</div>
-
-<div id="closedbox" class="closed" hidden>Bookings for Sidequest 01 have closed. <a href="/#join">Join the list</a> to hear about the next drop first.</div>
-
-<form class="bk" id="bk" novalidate>
-<fieldset>
-<legend><i>01</i> Your details</legend>
-<label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" maxlength="80" required>
-<label class="f" for="em">Email</label><input type="email" id="em" autocomplete="email" maxlength="120" required>
-<label class="f" for="wa">WhatsApp number</label><input type="tel" id="wa" autocomplete="tel" inputmode="tel" placeholder="+62 812 3456 7890" maxlength="20" required>
-<p class="hint">With your country code, like +62. We'll confirm your spot here.</p>
-</fieldset>
-
-<fieldset>
-<legend><i>02</i> Mosey Club</legend>
-<label class="opt"><input type="radio" name="mosey" value="yes"> I'm already in the Mosey Club group</label>
-<label class="opt"><input type="radio" name="mosey" value="no"> Not yet, add me. It's free.</label>
-</fieldset>
-
-<fieldset>
-<legend><i>03</i> Your classes</legend>
-<p class="hint">Pick up to 3. Classes that clash with your picks fade out.</p>
-<div id="list1"></div>
-<label class="opt friend"><input type="checkbox" id="fr"> Bring a friend (a second bundle, up to 2 per booking)</label>
-<div id="friendbox" hidden>
-<label class="f" for="nm2">Your friend's name</label><input type="text" id="nm2" maxlength="80">
-<p class="hint">Their classes:</p>
-<div id="list2"></div>
-</div>
-</fieldset>
-
-<fieldset>
-<legend><i>04</i> Total</legend>
-<div class="tot">
-<div><span class="lbl">Normal price</span><span id="tn">Rp 0</span></div>
-<div><span class="lbl">Mosey Club price</span><span id="td">− Rp 0</span></div>
-<div><span class="lbl">You pay</span><span id="tp">Rp 0</span></div>
-</div>
-</fieldset>
-
-<fieldset>
-<legend><i>05</i> Transfer</legend>
-<div class="bank">
-Transfer <b id="amt">Rp 0</b> to<br>
-BCA · <b id="acc"></b> <button type="button" id="copy">Copy</button><br>
-a.n. <b id="hold"></b>
-</div>
-<label class="up" id="upl"><input type="file" id="pf" accept="image/*,application/pdf"><span id="upt">Upload proof of transfer</span></label>
-<p class="hint">A screenshot or photo is fine. JPG, PNG or PDF, up to 6 MB.</p>
-</fieldset>
-
-<p class="err" id="err" role="alert"></p>
-<button class="send" type="submit" id="send">Call dibs</button>
-<p class="hint">We'll check your transfer and confirm on WhatsApp within 24 hours. No refunds if you change your mind. If a class you picked is already full, we'll swap it or refund that class.</p>
-</form>
-
-<div class="done" id="done" hidden>
-<h2>Got it. You called dibs.</h2>
-<p>Your booking code is <span class="ref" id="ref"></span></p>
-<p>We'll check your transfer and confirm your spot on WhatsApp within 24 hours. Want it faster? <a id="wame" target="_blank" rel="noopener noreferrer">Send us your code on WhatsApp</a>.</p>
-</div>
-
-<div class="more">
-<details><summary>The classes</summary><p>07.00–08.30 Morning Flow Yoga, with Miming &amp; Mang Edi. Mat provided.<br>08.00–09.00 Floating Sound Healing, by Blissfull Wellness. Floating mat provided.<br>09.00–10.00 Mat Pilates, by Lumera Studio.<br>09.00–10.30 Ashtanga Yoga, with Iyan Barlyanta.<br>10.30–13.00 Beauty &amp; Flowers, with Make Over and a flower arrangement session.<br>14.00–15.30 Bento Cake Decorating, with Pendet Pastry. Apron and tools provided.</p></details>
-<details><summary>Good to know</summary><p>Each bundle is for 1 person. Book up to 2 bundles, so bring a friend.<br>The Mosey Club price is for members. Joining is free.<br>Open till Thu 10 Dec, while spots last.</p></details>
-<details><summary>How Dibs works</summary><p>We drop a limited number of Dibs on places and experiences in Bali worth your time. Call dibs before they're gone. <a href="/#join">Join the list</a>.</p></details>
-</div>
-</div>
+<p class="foot">New drops at 11:11. List members get in 20 minutes early. <a href="/#join">Join the list</a>.</p>
 </main>
 <script>
 (function(){
   var btn=document.querySelector('.menu-btn'), m=document.getElementById('menu'), sh=document.querySelector('.menu-shade'), c=m.querySelector('.menu-close');
-  function set(o){ m.classList.toggle('open',o); sh.classList.toggle('open',o); btn.setAttribute('aria-expanded',o); document.body.classList.toggle('menu-open',o); if(o) c.focus(); else btn.focus(); }
-  btn.addEventListener('click',function(){ set(true); });
-  c.addEventListener('click',function(){ set(false); });
-  sh.addEventListener('click',function(){ set(false); });
+  function set(o){ m.classList.toggle('open',o); sh.classList.toggle('open',o); btn.setAttribute('aria-expanded',o); if(o) c.focus(); else btn.focus(); }
+  btn.addEventListener('click',function(){ set(true); }); c.addEventListener('click',function(){ set(false); }); sh.addEventListener('click',function(){ set(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && m.classList.contains('open')) set(false); });
-  m.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
 })();
-</script>
-<script>
+/* Sidequest 01 tile: keep the list key when present, and show the drop's state */
 (function(){
-  var t=document.getElementById('track'); if(!t) return;
-  var f=document.getElementById('frame'), n=t.children.length, pv=f.querySelector('.prev'), nx=f.querySelector('.next');
-  function idx(){ return Math.round(t.scrollLeft / t.clientWidth); }
-  function go(i){ t.scrollTo({left: Math.max(0, Math.min(n-1, i)) * t.clientWidth, behavior: 'smooth'}); }
-  function upd(){ var i=idx(); pv.disabled=i<=0; nx.disabled=i>=n-1; }
-  pv.addEventListener('click',function(){ go(idx()-1); }); nx.addEventListener('click',function(){ go(idx()+1); });
-  t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);} });
-  t.addEventListener('scroll',function(){ window.requestAnimationFrame(upd); },{passive:true});
-  window.addEventListener('resize',upd); upd();
+  var q = new URLSearchParams(location.search).get('k'), a = document.getElementById('sq01'), s = document.getElementById('sq01s');
+  if (q) a.href += '?k=' + encodeURIComponent(q);
+  var OPENS = Date.UTC(2026,11,6,3,11), CLOSES = Date.UTC(2026,11,10,15,59,59);
+  function upd(){ var t = Date.now();
+    s.innerHTML = t < OPENS ? 'Opens Sun 6 Dec<br>11:11' : t <= CLOSES ? '<i class="live"></i>Live<br>Till Thu 10 Dec' : 'Closed'; }
+  upd(); setInterval(upd, 30000);
 })();
-</script>
-<script>
-/* Sidequest 01 booking.
-   EDIT THESE TWO LINES with the BCA account people transfer to: */
-var BANK_ACCOUNT = '8770434166';
-var BANK_HOLDER  = 'REZA BHAKTI FALINDA';
-
-(function(){
-  var SUPABASE_URL = 'https://myxrzwqsnjroqngcqopd.supabase.co';
-  var KEY = 'sb_publishable_1yt1XLbG9Wu1qqPVz25GGA_TNGpAoNo';
-  var CLOSES = Date.UTC(2026, 11, 10, 15, 59, 59);   // Thu 10 Dec, 23:59:59 Bali time
-  var WA = '6285190951909';
-  // Prices and times also live in the database, which recalculates the total. Change both together.
-  var CLASSES = [
-    {id:'morning-flow',  t:'07.00–08.30', s:420, e:510, n:'Morning Flow Yoga',      by:'Miming & Mang Edi',   p:125000},
-    {id:'sound-healing', t:'08.00–09.00', s:480, e:540, n:'Floating Sound Healing', by:'Blissfull Wellness',  p:400000},
-    {id:'mat-pilates',   t:'09.00–10.00', s:540, e:600, n:'Mat Pilates',            by:'Lumera Studio',       p:125000},
-    {id:'ashtanga',      t:'09.00–10.30', s:540, e:630, n:'Ashtanga Yoga',          by:'Iyan Barlyanta',      p:199000},
-    {id:'beauty-flowers',t:'10.30–13.00', s:630, e:780, n:'Beauty & Flowers',       by:'Make Over & flowers', p:300000},
-    {id:'bento-cake',    t:'14.00–15.30', s:840, e:930, n:'Bento Cake Decorating',  by:'Pendet Pastry',       p:165000}
-  ];
-  var OFF = [0, 10000, 30000, 50000];
-  var $ = function(id){ return document.getElementById(id); };
-  var form = $('bk');
-
-  if (Date.now() > CLOSES){ form.hidden = true; $('closedbox').hidden = false; return; }
-
-  $('acc').textContent = BANK_ACCOUNT; $('hold').textContent = BANK_HOLDER;
-  function rp(n){ return 'Rp ' + n.toLocaleString('id-ID'); }
-  function byId(id){ for (var i=0;i<CLASSES.length;i++) if (CLASSES[i].id===id) return CLASSES[i]; }
-  function clash(a,b){ return a.s < b.e && b.s < a.e; }
-
-  function build(box, key){
-    CLASSES.forEach(function(k){
-      var l = document.createElement('label'); l.className = 'cls';
-      l.innerHTML = '<input type="checkbox" name="'+key+'" value="'+k.id+'"><span class="tm">'+k.t+'</span><span class="nm">'+k.n+'<small>'+k.by+'</small></span><span class="pz">'+rp(k.p)+'<span class="lf" data-left="'+k.id+'"></span></span>';
-      box.appendChild(l);
-    });
-    box.addEventListener('change', update);
-  }
-  build($('list1'),'c1'); build($('list2'),'c2');
-
-  function picked(key){ return Array.prototype.map.call(form.querySelectorAll('input[name='+key+']:checked'), function(i){ return i.value; }); }
-  function refresh(key){
-    var sel = picked(key).map(byId);
-    form.querySelectorAll('input[name='+key+']').forEach(function(i){
-      var k = byId(i.value), full = LEFT[k.id] === 0, off = !i.checked && (full || sel.length >= 3 || sel.some(function(s){ return clash(s,k); }));
-      i.parentNode.classList.toggle('full', full);
-      i.disabled = off; i.parentNode.classList.toggle('off', off); i.parentNode.classList.toggle('on', i.checked);
-    });
-    var normal = sel.reduce(function(a,k){ return a + k.p; }, 0);
-    return {normal: normal, off: OFF[sel.length] || 0, n: sel.length};
-  }
-  var total = 0;
-  function update(){
-    var a = refresh('c1'), b = $('fr').checked ? refresh('c2') : {normal:0, off:0, n:0};
-    total = a.normal + b.normal - a.off - b.off;
-    $('tn').textContent = rp(a.normal + b.normal);
-    $('td').textContent = '− ' + rp(a.off + b.off);
-    $('tp').textContent = rp(total); $('amt').textContent = rp(total);
-  }
-  $('fr').addEventListener('change', function(){ $('friendbox').hidden = !this.checked; update(); });
-  $('copy').addEventListener('click', function(){
-    var b = this; navigator.clipboard && navigator.clipboard.writeText(BANK_ACCOUNT.replace(/\D/g,'')).then(function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1500); });
-  });
-  $('pf').addEventListener('change', function(){
-    var f = this.files[0]; $('upl').classList.toggle('has', !!f);
-    $('upt').textContent = f ? '✓ ' + f.name : 'Upload proof of transfer';
-  });
-  var LEFT = {};
-  function loadLeft(){
-    fetch(SUPABASE_URL + '/rest/v1/rpc/sidequest_spots_left', {method:'POST', headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'}, body:'{}'})
-      .then(function(r){ return r.ok ? r.json() : []; })
-      .then(function(rows){
-        rows.forEach(function(r){ LEFT[r.id] = r.spots_left; });
-        form.querySelectorAll('[data-left]').forEach(function(el){
-          var n = LEFT[el.getAttribute('data-left')];
-          el.textContent = n === undefined ? '' : n === 0 ? 'Full' : n <= 5 ? n + ' left' : '';
-        });
-        update();
-      }).catch(function(){});
-  }
-  update(); loadLeft();
-
-  function code(){ var s='', a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; var r = crypto.getRandomValues(new Uint8Array(5)); for (var i=0;i<5;i++) s += a[r[i] % a.length]; return 'SQ-' + s; }
-  function uid(){ return ([1e7]+-1e3+-4e3).replace(/[018]/g, function(c){ return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16); }); }
-
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
-    var err = $('err'); err.textContent = '';
-    var name = $('nm').value.trim(), email = $('em').value.trim(), wa = $('wa').value.replace(/[^\d+]/g,'').replace(/^00/,'+').replace(/^0/,'+62').replace(/^62/,'+62'); if (wa && wa[0] !== '+') wa = '+' + wa;
-    var mosey = form.querySelector('input[name=mosey]:checked');
-    var c1 = picked('c1'), withFriend = $('fr').checked, c2 = withFriend ? picked('c2') : [], name2 = $('nm2').value.trim();
-    var f = $('pf').files[0];
-    var problem =
-      name.length < 2 ? 'Add your full name.' :
-      !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Check your email address.' :
-      wa.length < 8 ? 'Add your WhatsApp number.' :
-      !mosey ? 'Tell us if you\'re in Mosey Club yet.' :
-      !c1.length ? 'Pick at least one class.' :
-      withFriend && name2.length < 2 ? 'Add your friend\'s name.' :
-      withFriend && !c2.length ? 'Pick at least one class for your friend.' :
-      !f ? 'Upload your proof of transfer.' :
-      f.size > 6291456 ? 'That file is over 6 MB. Try a screenshot instead.' : '';
-    if (problem){ err.textContent = problem; return; }
-
-    var send = $('send'); send.disabled = true; send.textContent = 'Sending…';
-    try {
-      var ref = code();
-      var ext = (f.type === 'application/pdf') ? 'pdf' : (f.type === 'image/png') ? 'png' : (f.type === 'image/webp') ? 'webp' : (f.type === 'image/heic' || /\.heic$/i.test(f.name)) ? 'heic' : 'jpg';
-      var path = ref + '/' + uid() + '.' + ext;
-      var up = await fetch(SUPABASE_URL + '/storage/v1/object/sidequest-proofs/' + path, {
-        method: 'POST', headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': f.type || 'image/jpeg', 'x-upsert': 'false'}, body: f
-      });
-      if (!up.ok) throw new Error('upload');
-      var bundles = [{name: name, classes: c1}];
-      if (withFriend) bundles.push({name: name2, classes: c2});
-      var res = await fetch(SUPABASE_URL + '/rest/v1/sidequest_bookings', {
-        method: 'POST',
-        headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'},
-        body: JSON.stringify({ref: ref, name: name, email: email, whatsapp: wa, in_mosey: mosey.value === 'yes', bundles: bundles, proof_path: path})
-      });
-      if (!res.ok){
-        var t = await res.text();
-        var fm = t.match(/full: ([^"\\]+)/);
-        if (fm){ loadLeft(); throw new Error('full:' + fm[1]); }
-        throw new Error(/not open yet/.test(t) ? 'early' : /closed/.test(t) ? 'closed' : /overlap/.test(t) ? 'overlap' : 'save');
-      }
-      form.hidden = true; $('done').hidden = false; $('ref').textContent = ref;
-      $('wame').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Dibs, I just booked Sidequest 01. My code is ' + ref + ' (' + rp(total) + ').');
-      $('done').scrollIntoView({behavior: 'smooth', block: 'start'});
-    } catch (x){
-      err.textContent = /^full:/.test(x.message) ? x.message.slice(5) + ' just filled up. Pick another class and send again.' :
-        x.message === 'early' ? 'This drop opens Sun 6 Dec at 11:11. Come back then.' :
-        x.message === 'closed' ? 'Bookings for this drop have closed.' :
-        x.message === 'overlap' ? 'Two of your classes overlap. Check your picks.' :
-        x.message === 'upload' ? 'Your proof didn\'t upload. Try a JPG or PNG screenshot.' :
-        'Something went wrong. Try again, or message us on WhatsApp.';
-      send.disabled = false; send.textContent = 'Call dibs';
-    }
-  });
-})();
-</script>
-<script>
-/* Drop gate: the form stays hidden until the drop opens (list members with ?k=calldibs get in 20 minutes early).
-   The database refuses bookings before 10:51 on Sun 6 Dec as well. */
-{
-  const OPENS = Date.UTC(2026, 11, 6, 3, 11);           // Sun 6 Dec, 11:11 Bali time
-  const isList = new URLSearchParams(location.search).get('k') === 'calldibs';
-  const at = isList ? OPENS - 20 * 60e3 : OPENS;
-  const form = document.getElementById('bk'), soon = document.getElementById('soon');
-  const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, '0');
-  const title = 'Sidequest 01 drops on Dibs';
-  const det = 'A slow Sunday in Ubud: six classes at the Mosey Club price. Call dibs at wearedibs.com/drops';
-  const t0 = '20261206T031100Z', t1 = '20261206T034100Z';
-  $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + t0 + '/' + t1 + '&details=' + encodeURIComponent(det) + '&location=' + encodeURIComponent('https://wearedibs.com/drops');
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dibs//Drops//EN','BEGIN:VEVENT','UID:sidequest-01@wearedibs.com','DTSTAMP:20261205T000000Z','DTSTART:' + t0,'DTEND:' + t1,'SUMMARY:' + title,'DESCRIPTION:' + det,'URL:https://wearedibs.com/drops','BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:' + title + ' in 15 minutes','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  $('ical').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
-  if (isList) $('soonnote').textContent = "You're on the list, so you get in at 10:51, 20 minutes before everyone else. Keep this page open or come back then.";
-  function tick(){
-    const ms = at - Date.now();
-    if (ms <= 0){ soon.hidden = true; if (!document.getElementById('done').hidden) return; if (document.getElementById('closedbox').hidden) form.hidden = false; return true; }
-    form.hidden = true; soon.hidden = false;
-    const s = Math.floor(ms / 1000);
-    $('cd').textContent = Math.floor(s / 86400); $('ch').textContent = pad(Math.floor(s % 86400 / 3600)); $('cm').textContent = pad(Math.floor(s % 3600 / 60)); $('cs').textContent = pad(s % 60);
-  }
-  if (!tick()){ const iv = setInterval(() => { if (tick()) clearInterval(iv); }, 1000); }
-}
 </script>
 </body>
 </html>

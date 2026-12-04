@@ -119,6 +119,9 @@
   .panel img{width:100%;height:100svh;object-fit:cover;display:block}
 
   /* ---------- launch ---------- */
+  .drop-card{position:relative;display:block;width:min(360px,80vw);margin:0 auto 26px;color:#FAF7EF;text-decoration:none}
+  .drop-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+  .drop-card .dc-l{position:absolute;left:0;right:0;bottom:0;padding:50px 14px 12px;text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;background:linear-gradient(transparent,rgba(20,22,10,.6))}
   .clock{
     color:var(--heading);
     font-size:clamp(40px,7.6vw,130px);letter-spacing:-.03em;line-height:.92;
@@ -620,7 +623,7 @@
 <div class="menu-shade"></div>
 <nav class="menu" id="menu" aria-label="Menu">
   <button class="menu-close" type="button" aria-label="Close menu"><span></span><span></span></button>
-  <ul><li><a href="/" aria-current="page">Front page</a></li><li><a href="/drops">Drops</a></li><li><a href="/features">Features</a></li><li><span class="soon">Side Quests<small>Soon</small></span></li><li><a href="/the-short-list">The Short List<small>Soon</small></a></li><li><span class="soon">Shop<small>Soon</small></span></li><li><a href="/#join">Newsletter</a></li><li><a href="/partner">Partner with us</a></li><li><a href="/contact">Contact</a></li></ul>
+  <ul><li><a href="/" aria-current="page">Front page</a></li><li><a href="/drops">Drops</a></li><li><a href="/features">Features</a></li><li><a href="/the-short-list">The Short List<small>Soon</small></a></li><li><span class="soon">Shop<small>Soon</small></span></li><li><a href="/#join">Newsletter</a></li><li><a href="/partner">Partner with us</a></li><li><a href="/contact">Contact</a></li></ul>
   <div class="menu-cta">
     <a class="primary" href="/#join">Join the list</a>
   </div>
@@ -818,9 +821,10 @@
     function render(){
       var st = D.state(), drop = D.drop(), html;
       if (st.kind === 'none') return;
-      var name = esc(drop.name), link = '/drops' + (D.isList() ? '?k=' + window.DIBS_LIST_KEY : '');
+      var name = esc(drop.name), link = (drop.claimUrl || '/drops') + (D.isList() ? '?k=' + window.DIBS_LIST_KEY : '');
+      var card = drop.image ? '<a class="drop-card" href="' + link + '"><img src="' + esc(drop.image) + '" alt=""><span class="dc-l">' + name + (drop.place ? '<br>' + esc(drop.place) : '') + '</span></a>' : '';
       if (st.kind === 'countdown') html =
-        '<p class="vw-statement">Next drop · ' + D.dayLabel(st.open) + '</p>' + cd(st.to - D.now()) +
+        '<p class="vw-statement">Next drop · ' + name + ' · ' + D.dayLabel(st.open) + '</p>' + cd(st.to - D.now()) +
         '<p class="vw-note">' + (D.isList() ? 'You\'re on the list: you get in at 10:51' : 'List members get in at 10:51 · <a href="#join">Join the list</a>') + '</p>';
       else if (st.kind === 'list') html =
         '<p class="vw-statement"><span class="drop-dot"></span>Live for the list</p>' + cd(st.to - D.now()) +
@@ -832,6 +836,7 @@
       else html =
         '<p class="vw-statement">All claimed</p>' +
         '<p class="vw-note">' + (drop.next ? 'Next drop ' + esc(drop.next) + ' · ' : '') + '<a href="#join">Join the list</a> to get it 20 minutes early</p>';
+      if (st.kind !== 'claimed') html = card + html;
       if (html !== last){ box.innerHTML = html; last = html; }
     }
     render(); setInterval(render, 1000);
