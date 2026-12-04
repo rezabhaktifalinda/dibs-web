@@ -265,8 +265,8 @@ a.n. <b id="hold"></b>
 </fieldset>
 
 <p class="err" id="err" role="alert"></p>
-<button class="send" type="submit" id="send">Submit booking</button>
-<p class="hint">We'll check your transfer and confirm on WhatsApp within 24 hours. If a class is full by then, we'll message you to swap it or refund that class.</p>
+<button class="send" type="submit" id="send">Call dibs</button>
+<p class="hint">We'll check your transfer and confirm on WhatsApp within 24 hours. No refunds if you change your mind. If a class you picked is already full, we'll swap it or refund that class.</p>
 </form>
 
 <div class="done" id="done" hidden>
@@ -412,7 +412,7 @@ var BANK_HOLDER  = '[NAMA PEMILIK REKENING]';
         x.message === 'overlap' ? 'Two of your classes overlap. Check your picks.' :
         x.message === 'upload' ? 'Your proof didn\'t upload. Try a JPG or PNG screenshot.' :
         'Something went wrong. Try again, or message us on WhatsApp.';
-      send.disabled = false; send.textContent = 'Submit booking';
+      send.disabled = false; send.textContent = 'Call dibs';
     }
   });
 })();
