@@ -181,8 +181,7 @@
 <p class="sub">A limited number of spots at places in Bali worth your time</p>
 <div class="grid2">
 <a class="tile" id="sq01" href="/drops/sidequest-01"><img src="/sidequest-01/tile.webp" alt="Rice terraces in Ubud, from above" width="1080" height="1350">
-<div class="top"><span>Mosey Club price</span><span>Sidequest 01</span></div>
-<div class="ov"><span>A slow Sunday in Ubud<br>Kula Mani · Sun 13 Dec</span><span id="sq01s">Opens Sun 6 Dec<br>11:11</span></div></a>
+<div class="ov"><span>Sidequest 01<br>Ubud · Drop 002</span><span>Mosey Club price<br><span id="sq01s">Opens 6 Dec · 11:11</span></span></div></a>
 <a class="tile" href="/walk-to-table-vol-1"><img src="/walk-to-table-vol-1-tile.webp" alt="A flower in a bottle on the grass, from Walk To Table Vol 1" width="1080" height="1350" loading="lazy">
 <div class="ov"><span>Walk To Table Vol 1<br>Seseh · Drop 001</span><span>All claimed</span></div></a>
 </div>
@@ -201,7 +200,7 @@
   if (q) a.href += '?k=' + encodeURIComponent(q);
   var OPENS = Date.UTC(2026,11,6,3,11), CLOSES = Date.UTC(2026,11,10,15,59,59);
   function upd(){ var t = Date.now();
-    s.innerHTML = t < OPENS ? 'Opens Sun 6 Dec<br>11:11' : t <= CLOSES ? '<i class="live"></i>Live<br>Till Thu 10 Dec' : 'Closed'; }
+    s.innerHTML = t < OPENS ? 'Opens 6 Dec · 11:11' : t <= CLOSES ? '<i class="live"></i>Live till 10 Dec' : 'Closed'; }
   upd(); setInterval(upd, 30000);
 })();
 </script>
