@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Walk To Table Vol 1 — Drops — DIBS</title>
-<meta name="description" content="Drop 001: Walk To Table Vol 1 by Mosey Club. Sunday 22 Nov, 6.30am, Seseh. Free for Vol 1 only.">
+<title>Sidequest 01: A slow Sunday in Ubud — Drops — DIBS</title>
+<meta name="description" content="Drop 002: Sidequest 01 by Mosey Club. Sun 13 Dec, Kula Mani Tennis Village, Ubud. Mix any classes at the Mosey Club price. Open till Thu 10 Dec, while spots last.">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -106,7 +106,7 @@
   .dz{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh}
   /* left: framed image, Dibs post frame */
   .dz .frame{position:sticky;top:0;height:100vh;background:#3B7BE8;overflow:hidden}
-  .dz .frame::before{content:"";position:absolute;inset:-60px;background:url(/MOSEY_VOL1.webp) center/cover;filter:blur(36px);transform:scale(1.1)}
+  .dz .frame::before{content:"";position:absolute;inset:-60px;background:url(/SIDEQUEST_01.webp) center/cover;filter:blur(36px);transform:scale(1.1)}
   .dz .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   .dz .frame.photo img{object-fit:cover}
   .dz .frame .c{position:absolute;z-index:2;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#FAF7EF;mix-blend-mode:difference}
@@ -143,6 +143,48 @@
   .dz .bar a.off{background:#6B6A5E;pointer-events:none;cursor:default}
   .dz .note a{color:inherit;text-underline-offset:3px}
   .dz .bar a .t{font-variant-numeric:tabular-nums}
+
+  /* ---------- booking form ---------- */
+  .bk{margin-top:40px;max-width:520px}
+  .bk fieldset{border:0;padding:0;margin:0 0 34px}
+  .bk legend{display:flex;gap:12px;align-items:baseline;width:100%;padding:0 0 12px;margin-bottom:6px;border-bottom:1px solid #232612;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#232612}
+  .bk legend i{font-style:normal;color:#737700}
+  .bk label.f{display:block;margin-top:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6B6A5E}
+  .bk input[type=text],.bk input[type=email],.bk input[type=tel]{display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-size:16px;font-weight:400;color:#232612;background:#fff;border:1px solid rgba(35,38,18,.3);border-radius:0}
+  .bk input:focus-visible{outline:2px solid #737700;outline-offset:1px}
+  .bk .hint{margin-top:8px;font-size:13px;line-height:1.5;color:#6B6A5E}
+  .bk .opt{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(35,38,18,.15);cursor:pointer;font-size:15px;line-height:1.45;color:#232612}
+  .bk .opt input{margin-top:3px;width:18px;height:18px;accent-color:#737700;flex:0 0 auto}
+  .cls{display:grid;grid-template-columns:18px 96px 1fr auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(35,38,18,.15);cursor:pointer;color:#232612}
+  .cls input{width:18px;height:18px;accent-color:#737700;align-self:center}
+  .cls .tm{font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#6B6A5E}
+  .cls .nm{font-size:16px}
+  .cls .nm small{display:block;margin-top:2px;font-size:12px;color:#6B6A5E}
+  .cls .pz{font-size:14px;font-variant-numeric:tabular-nums}
+  .cls.off{opacity:.38;cursor:not-allowed}
+  .cls.on .nm{font-weight:400}
+  .friend{margin-top:22px}
+  .tot{border:1px solid #232612}
+  .tot div{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:14px;border-bottom:1px solid rgba(35,38,18,.15);font-variant-numeric:tabular-nums}
+  .tot div:last-child{border-bottom:0;background:#232612;color:#FAF7EF;font-size:18px}
+  .tot .lbl{text-transform:uppercase;letter-spacing:.12em;font-size:12px;align-self:center}
+  .tot div:last-child .lbl{font-size:12px}
+  .bank{margin-top:16px;padding:16px;background:#E9EAD0;font-size:15px;line-height:1.7;color:#232612}
+  .bank b{font-weight:400;font-variant-numeric:tabular-nums}
+  .bank button{margin-left:8px;padding:3px 9px;font:inherit;font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:transparent;border:1px solid #232612;color:#232612;cursor:pointer}
+  .up{display:block;margin-top:12px;padding:22px 16px;border:1px dashed rgba(35,38,18,.45);text-align:center;cursor:pointer;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#232612}
+  .up input{position:absolute;width:1px;height:1px;opacity:0}
+  .up.has{border-style:solid;border-color:#737700;color:#737700}
+  .bk .err{margin-top:14px;font-size:14px;line-height:1.5;color:#A0341C;min-height:1px}
+  .bk .send{width:100%;margin-top:6px;padding:18px;font:inherit;font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:#FAF7EF;background:#737700;border:1px solid #737700;cursor:pointer}
+  .bk .send:hover{background:#232612;border-color:#232612}
+  .bk .send[disabled]{background:#6B6A5E;border-color:#6B6A5E;cursor:default}
+  .done{margin-top:40px;max-width:520px;padding:28px;border:1px solid #232612}
+  .done h2{font-size:clamp(26px,3vw,36px);color:#232612}
+  .done p{margin-top:14px;font-size:16px;line-height:1.6}
+  .done .ref{font-size:22px;letter-spacing:.08em;color:#737700}
+  .closed{margin-top:40px;padding:22px;border:1px solid #232612;font-size:15px;line-height:1.6;max-width:520px}
+  @media (max-width:520px){.cls{grid-template-columns:18px 1fr auto}.cls .tm{grid-column:2/4;order:-1;margin-bottom:-8px}}
 </style>
 <script src="/consent.js"></script>
 </head>
@@ -159,27 +201,84 @@
   <div class="menu-foot"><a href="https://instagram.com/dibs.bali" target="_blank" rel="noopener noreferrer">Instagram</a></div>
 </nav>
 <main class="dz">
-<div class="frame" id="frame">
-<img src="/MOSEY_VOL1.webp" alt="You're invited: Walk To Table Vol 1 by Mosey Club, Sunday 22 Nov, 6.30am, Seseh. Hunting colour walk, morning ocean dip, breakfast bar. Free walk.">
+<div class="frame photo" id="frame">
+<img src="/SIDEQUEST_01.webp" alt="Mosey Club walking through the jungle in Ubud">
+<span class="c tl">Mosey Club</span><span class="c tr">Sidequest 01</span>
+<span class="c bl">Sun 13 Dec</span><span class="c br">Ubud</span>
 </div>
 <div class="side">
-<p class="kick"><span class="chip on">Drop 001</span><span class="chip">Mosey Club × Dibs</span><span class="chip">Free · Vol 1 only</span></p>
-<h1>Walk To Table Vol&nbsp;1</h1>
-<p class="sub">Colour hunt walk · Ocean dip · Breakfast bar</p>
-<div class="bar">
-<div class="pr"><s>Rp 100k</s><b>Free</b></div>
-<div class="wh">Sun 22 Nov<br>6.30am · Seseh</div>
-<a id="dropbtn" href="https://docs.google.com/forms/d/e/1FAIpQLScCeOhLYcMGUTfaIK0AO-n_Ic3iPUeoj_3oYSEa4CFe1wU1ag/viewform" target="_blank" rel="noopener noreferrer">Call dibs</a>
-</div>
-<p class="note" id="dropnote" aria-live="polite">A limited number of spots. When they're gone, they're gone.</p>
+<p class="kick"><span class="chip on">Drop 002</span><span class="chip">Mosey Club × Dibs</span><span class="chip">Members price</span></p>
+<h1>A slow Sunday in Ubud</h1>
+<p class="sub">Sidequest 01 · Sun 13 Dec · Kula Mani Tennis Village</p>
 <div class="txt">
-<p>Our first walk in Seseh. We meet at the beach, walk through the rice fields to Cemagi Beach hunting for colours, jump in the ocean, then end at the breakfast bar together.</p>
-<p>Mosey Club is a walking club for people who'd rather walk and talk than sit and scroll. No pace, no dress code. Come alone, it's even better, or bring your dog.</p>
+<p>A one-day festival of wellness and creativity. Mix any classes, as long as the times don't overlap, and get the Mosey Club price.</p>
+<p>1 class Rp 10k off. 2 classes Rp 30k off. 3 classes Rp 50k off. Open till Thu 10 Dec, while spots last.</p>
 </div>
+
+<div id="closedbox" class="closed" hidden>Bookings for Sidequest 01 have closed. <a href="/#join">Join the list</a> to hear about the next drop first.</div>
+
+<form class="bk" id="bk" novalidate>
+<fieldset>
+<legend><i>01</i> Your details</legend>
+<label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" maxlength="80" required>
+<label class="f" for="em">Email</label><input type="email" id="em" autocomplete="email" maxlength="120" required>
+<label class="f" for="wa">WhatsApp number</label><input type="tel" id="wa" autocomplete="tel" inputmode="tel" placeholder="08…" maxlength="20" required>
+<p class="hint">We'll confirm your spot here.</p>
+</fieldset>
+
+<fieldset>
+<legend><i>02</i> Mosey Club</legend>
+<label class="opt"><input type="radio" name="mosey" value="yes"> I'm already in the Mosey Club group</label>
+<label class="opt"><input type="radio" name="mosey" value="no"> Not yet, add me. It's free.</label>
+</fieldset>
+
+<fieldset>
+<legend><i>03</i> Your classes</legend>
+<p class="hint">Pick up to 3. Classes that clash with your picks fade out.</p>
+<div id="list1"></div>
+<label class="opt friend"><input type="checkbox" id="fr"> Bring a friend (a second bundle, up to 2 per booking)</label>
+<div id="friendbox" hidden>
+<label class="f" for="nm2">Your friend's name</label><input type="text" id="nm2" maxlength="80">
+<p class="hint">Their classes:</p>
+<div id="list2"></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><i>04</i> Total</legend>
+<div class="tot">
+<div><span class="lbl">Normal price</span><span id="tn">Rp 0</span></div>
+<div><span class="lbl">Mosey Club price</span><span id="td">− Rp 0</span></div>
+<div><span class="lbl">You pay</span><span id="tp">Rp 0</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><i>05</i> Transfer</legend>
+<div class="bank">
+Transfer <b id="amt">Rp 0</b> to<br>
+BCA · <b id="acc"></b> <button type="button" id="copy">Copy</button><br>
+a.n. <b id="hold"></b>
+</div>
+<label class="up" id="upl"><input type="file" id="pf" accept="image/*,application/pdf"><span id="upt">Upload proof of transfer</span></label>
+<p class="hint">A screenshot or photo is fine. JPG, PNG or PDF, up to 6 MB.</p>
+</fieldset>
+
+<p class="err" id="err" role="alert"></p>
+<button class="send" type="submit" id="send">Submit booking</button>
+<p class="hint">We'll check your transfer and confirm on WhatsApp within 24 hours. If a class is full by then, we'll message you to swap it or refund that class.</p>
+</form>
+
+<div class="done" id="done" hidden>
+<h2>Got it. You called dibs.</h2>
+<p>Your booking code is <span class="ref" id="ref"></span></p>
+<p>We'll check your transfer and confirm your spot on WhatsApp within 24 hours. Want it faster? <a id="wame" target="_blank" rel="noopener noreferrer">Send us your code on WhatsApp</a>.</p>
+</div>
+
 <div class="more">
-<details><summary>The plan</summary><p>Sunday 22 Nov, 6.30am. Meet at Seseh Beach parking lot.<br>Seseh Beach, through the rice fields (subak), to Cemagi Beach: 8,000 to 10,000 steps.<br>On the way, a colour hunt game, so bring your phone or a camera. Then a morning ocean dip and the breakfast bar.</p></details>
-<details><summary>Good to know</summary><p>Free for Vol 1 only (normally Rp 100k), with coffee or a drink, a light breakfast, a host and the colour hunt.<br>Bring water, swimwear and a towel.<br>Dogs welcome, under your own care.<br>Walk at your own pace and your own risk.<br>We'll confirm your spot on WhatsApp the night before. When it's full, you go on the list for the next walk.</p></details>
-<details><summary>How Dibs works</summary><p>We drop a limited number of Dibs on places and experiences in Bali worth your time. Call dibs before they're gone. List members get every drop 20 minutes before everyone else. <a href="/#join">Join the list</a>.</p></details>
+<details><summary>The classes</summary><p>07.00–08.30 Morning Flow Yoga, with Miming &amp; Mang Edi. Mat provided.<br>08.00–09.00 Floating Sound Healing, by Blissfull Wellness. Floating mat provided.<br>09.00–10.00 Mat Pilates, by Lumera Studio.<br>09.00–10.30 Ashtanga Yoga, with Iyan Barlyanta.<br>10.30–13.00 Beauty &amp; Flowers, with Make Over and a flower arrangement session.<br>14.00–15.30 Bento Cake Decorating, with Pendet Pastry. Apron and tools provided.</p></details>
+<details><summary>Good to know</summary><p>Each bundle is for 1 person. Book up to 2 bundles, so bring a friend.<br>The Mosey Club price is for members. Joining is free.<br>Open till Thu 10 Dec, while spots last.</p></details>
+<details><summary>How Dibs works</summary><p>We drop a limited number of Dibs on places and experiences in Bali worth your time. Call dibs before they're gone. <a href="/#join">Join the list</a>.</p></details>
 </div>
 </div>
 </main>
@@ -194,28 +293,128 @@
   m.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
 })();
 </script>
-<script src="/drop.js"></script>
 <script>
-/* drop timer: this page's Call dibs button follows the drop in drop.js */
+/* Sidequest 01 booking.
+   EDIT THESE TWO LINES with the BCA account people transfer to: */
+var BANK_ACCOUNT = '[NOMOR REKENING BCA]';
+var BANK_HOLDER  = '[NAMA PEMILIK REKENING]';
+
 (function(){
-  var D = window.DibsDrop, btn = document.getElementById('dropbtn'), note = document.getElementById('dropnote');
-  if (!D || !btn) return;
-  var last = '';
-  function hms(ms){ var p = D.parts(ms); return (p.d ? p.d + 'd&nbsp;' : '') + ((p.d || p.h) ? D.pad(p.h) + ':' : '') + D.pad(p.m) + ':' + D.pad(p.s); }
-  function render(){
-    var st = D.state(), drop = D.drop(), b, n, off = true;
-    if (st.kind === 'none'){ b = 'Closed'; n = 'This drop has closed. <a href="/#join">Join the list</a> to hear about the next one first.'; }
-    else if (st.kind === 'countdown'){ b = 'Opens in&nbsp;<span class="t">' + hms(st.to - D.now()) + '</span>'; n = 'Goes live ' + D.dayLabel(st.open) + ', 11:11. ' + (D.isList() ? 'You\'re on the list: you get in at 10:51.' : 'List members get in at 10:51. <a href="/#join">Join the list</a>.'); }
-    else if (st.kind === 'list'){ b = 'List only&nbsp;·&nbsp;<span class="t">' + hms(st.to - D.now()) + '</span>'; n = 'Live for the list now. Opens to everyone at 11:11.'; }
-    else if (st.kind === 'live'){ b = 'Call dibs'; off = false; n = 'Live now. A limited number of spots. When they\'re gone, they\'re gone.'; if (drop.claimUrl) btn.href = drop.claimUrl; }
-    else { b = 'All claimed'; n = 'All claimed. ' + (drop.next ? 'Next drop ' + drop.next + '. ' : '') + '<a href="/#join">Join the list</a> to get it 20 minutes early.'; }
-    var key = b + n + off;
-    if (key === last) return; last = key;
-    btn.innerHTML = b; btn.classList.toggle('off', off);
-    if (off){ btn.setAttribute('aria-disabled','true'); btn.setAttribute('tabindex','-1'); } else { btn.removeAttribute('aria-disabled'); btn.removeAttribute('tabindex'); }
-    note.innerHTML = n;
+  var SUPABASE_URL = 'https://myxrzwqsnjroqngcqopd.supabase.co';
+  var KEY = 'sb_publishable_1yt1XLbG9Wu1qqPVz25GGA_TNGpAoNo';
+  var CLOSES = Date.UTC(2026, 11, 10, 15, 59, 59);   // Thu 10 Dec, 23:59:59 Bali time
+  var WA = '6285190951909';
+  // Prices and times also live in the database, which recalculates the total. Change both together.
+  var CLASSES = [
+    {id:'morning-flow',  t:'07.00–08.30', s:420, e:510, n:'Morning Flow Yoga',      by:'Miming & Mang Edi',   p:125000},
+    {id:'sound-healing', t:'08.00–09.00', s:480, e:540, n:'Floating Sound Healing', by:'Blissfull Wellness',  p:400000},
+    {id:'mat-pilates',   t:'09.00–10.00', s:540, e:600, n:'Mat Pilates',            by:'Lumera Studio',       p:125000},
+    {id:'ashtanga',      t:'09.00–10.30', s:540, e:630, n:'Ashtanga Yoga',          by:'Iyan Barlyanta',      p:199000},
+    {id:'beauty-flowers',t:'10.30–13.00', s:630, e:780, n:'Beauty & Flowers',       by:'Make Over & flowers', p:300000},
+    {id:'bento-cake',    t:'14.00–15.30', s:840, e:930, n:'Bento Cake Decorating',  by:'Pendet Pastry',       p:165000}
+  ];
+  var OFF = [0, 10000, 30000, 50000];
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $('bk');
+
+  if (Date.now() > CLOSES){ form.hidden = true; $('closedbox').hidden = false; return; }
+
+  $('acc').textContent = BANK_ACCOUNT; $('hold').textContent = BANK_HOLDER;
+  function rp(n){ return 'Rp ' + n.toLocaleString('id-ID'); }
+  function byId(id){ for (var i=0;i<CLASSES.length;i++) if (CLASSES[i].id===id) return CLASSES[i]; }
+  function clash(a,b){ return a.s < b.e && b.s < a.e; }
+
+  function build(box, key){
+    CLASSES.forEach(function(k){
+      var l = document.createElement('label'); l.className = 'cls';
+      l.innerHTML = '<input type="checkbox" name="'+key+'" value="'+k.id+'"><span class="tm">'+k.t+'</span><span class="nm">'+k.n+'<small>'+k.by+'</small></span><span class="pz">'+rp(k.p)+'</span>';
+      box.appendChild(l);
+    });
+    box.addEventListener('change', update);
   }
-  render(); setInterval(render, 1000);
+  build($('list1'),'c1'); build($('list2'),'c2');
+
+  function picked(key){ return Array.prototype.map.call(form.querySelectorAll('input[name='+key+']:checked'), function(i){ return i.value; }); }
+  function refresh(key){
+    var sel = picked(key).map(byId);
+    form.querySelectorAll('input[name='+key+']').forEach(function(i){
+      var k = byId(i.value), off = !i.checked && (sel.length >= 3 || sel.some(function(s){ return clash(s,k); }));
+      i.disabled = off; i.parentNode.classList.toggle('off', off); i.parentNode.classList.toggle('on', i.checked);
+    });
+    var normal = sel.reduce(function(a,k){ return a + k.p; }, 0);
+    return {normal: normal, off: OFF[sel.length] || 0, n: sel.length};
+  }
+  var total = 0;
+  function update(){
+    var a = refresh('c1'), b = $('fr').checked ? refresh('c2') : {normal:0, off:0, n:0};
+    total = a.normal + b.normal - a.off - b.off;
+    $('tn').textContent = rp(a.normal + b.normal);
+    $('td').textContent = '− ' + rp(a.off + b.off);
+    $('tp').textContent = rp(total); $('amt').textContent = rp(total);
+  }
+  $('fr').addEventListener('change', function(){ $('friendbox').hidden = !this.checked; update(); });
+  $('copy').addEventListener('click', function(){
+    var b = this; navigator.clipboard && navigator.clipboard.writeText(BANK_ACCOUNT.replace(/\D/g,'')).then(function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1500); });
+  });
+  $('pf').addEventListener('change', function(){
+    var f = this.files[0]; $('upl').classList.toggle('has', !!f);
+    $('upt').textContent = f ? '✓ ' + f.name : 'Upload proof of transfer';
+  });
+  update();
+
+  function code(){ var s='', a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; var r = crypto.getRandomValues(new Uint8Array(5)); for (var i=0;i<5;i++) s += a[r[i] % a.length]; return 'SQ-' + s; }
+  function uid(){ return ([1e7]+-1e3+-4e3).replace(/[018]/g, function(c){ return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16); }); }
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var err = $('err'); err.textContent = '';
+    var name = $('nm').value.trim(), email = $('em').value.trim(), wa = $('wa').value.replace(/[^\d+]/g,'');
+    var mosey = form.querySelector('input[name=mosey]:checked');
+    var c1 = picked('c1'), withFriend = $('fr').checked, c2 = withFriend ? picked('c2') : [], name2 = $('nm2').value.trim();
+    var f = $('pf').files[0];
+    var problem =
+      name.length < 2 ? 'Add your full name.' :
+      !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Check your email address.' :
+      wa.length < 8 ? 'Add your WhatsApp number.' :
+      !mosey ? 'Tell us if you\'re in Mosey Club yet.' :
+      !c1.length ? 'Pick at least one class.' :
+      withFriend && name2.length < 2 ? 'Add your friend\'s name.' :
+      withFriend && !c2.length ? 'Pick at least one class for your friend.' :
+      !f ? 'Upload your proof of transfer.' :
+      f.size > 6291456 ? 'That file is over 6 MB. Try a screenshot instead.' : '';
+    if (problem){ err.textContent = problem; return; }
+
+    var send = $('send'); send.disabled = true; send.textContent = 'Sending…';
+    try {
+      var ref = code();
+      var ext = (f.type === 'application/pdf') ? 'pdf' : (f.type === 'image/png') ? 'png' : (f.type === 'image/webp') ? 'webp' : (f.type === 'image/heic' || /\.heic$/i.test(f.name)) ? 'heic' : 'jpg';
+      var path = ref + '/' + uid() + '.' + ext;
+      var up = await fetch(SUPABASE_URL + '/storage/v1/object/sidequest-proofs/' + path, {
+        method: 'POST', headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': f.type || 'image/jpeg', 'x-upsert': 'false'}, body: f
+      });
+      if (!up.ok) throw new Error('upload');
+      var bundles = [{name: name, classes: c1}];
+      if (withFriend) bundles.push({name: name2, classes: c2});
+      var res = await fetch(SUPABASE_URL + '/rest/v1/sidequest_bookings', {
+        method: 'POST',
+        headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'},
+        body: JSON.stringify({ref: ref, name: name, email: email, whatsapp: wa, in_mosey: mosey.value === 'yes', bundles: bundles, proof_path: path})
+      });
+      if (!res.ok){
+        var t = await res.text();
+        throw new Error(/closed/.test(t) ? 'closed' : /overlap/.test(t) ? 'overlap' : 'save');
+      }
+      form.hidden = true; $('done').hidden = false; $('ref').textContent = ref;
+      $('wame').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Dibs, I just booked Sidequest 01. My code is ' + ref + ' (' + rp(total) + ').');
+      $('done').scrollIntoView({behavior: 'smooth', block: 'start'});
+    } catch (x){
+      err.textContent = x.message === 'closed' ? 'Bookings for this drop have closed.' :
+        x.message === 'overlap' ? 'Two of your classes overlap. Check your picks.' :
+        x.message === 'upload' ? 'Your proof didn\'t upload. Try a JPG or PNG screenshot.' :
+        'Something went wrong. Try again, or message us on WhatsApp.';
+      send.disabled = false; send.textContent = 'Submit booking';
+    }
+  });
 })();
 </script>
 </body>
