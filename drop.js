@@ -78,7 +78,8 @@ window.DIBS_LIST_KEY = 'calldibs';
   function state(){
     if (!drop) return {kind: 'none'};
     var open = dropTime(drop.date), listOpen = open - LIST_EARLY, t = now();
-    if (drop.claimed || (drop.closes && t > Date.parse(drop.closes))) return {kind: 'claimed'};
+    if (drop.claimed) return {kind: 'claimed'};
+    if (drop.closes && t > Date.parse(drop.closes)) return {kind: 'closed'};
     if (t < listOpen) return {kind: 'countdown', to: isList ? listOpen : open, open: open};
     if (t < open) return isList ? {kind: 'live', open: open} : {kind: 'list', to: open, open: open};
     return {kind: 'live', open: open};

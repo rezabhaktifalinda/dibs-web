@@ -119,7 +119,7 @@
   .panel img{width:100%;height:100svh;object-fit:cover;display:block}
 
   /* ---------- launch ---------- */
-  .drop-card{position:relative;display:block;width:min(360px,80vw);margin:0 auto 26px;color:#FAF7EF;text-decoration:none}
+  .drop-card{position:relative;display:block;width:min(360px,80vw);margin:clamp(30px,3.4vw,44px) auto 0;color:#FAF7EF;text-decoration:none}
   .drop-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
   .drop-card .dc-t{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:12px 14px 40px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;background:linear-gradient(rgba(20,22,10,.45),transparent)}
   .drop-card .dc-l{position:absolute;left:0;right:0;bottom:0;padding:50px 14px 12px;text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;background:linear-gradient(transparent,rgba(20,22,10,.6))}
@@ -813,11 +813,12 @@
     function cd(ms){
       var p = D.parts(ms), short = ms < 3600e3;
       return '<div class="countdown" role="timer">' + (short ? '' :
-        '<div><span>' + D.pad(p.d) + '</span><small>Days</small></div>' +
+        (p.d ? '<div><span>' + D.pad(p.d) + '</span><small>Days</small></div>' : '') +
         '<div><span>' + D.pad(p.h) + '</span><small>Hours</small></div>') +
         '<div><span>' + D.pad(p.m) + '</span><small>Mins</small></div>' +
         '<div><span>' + D.pad(p.s) + '</span><small>Secs</small></div></div>';
     }
+    function keep(t){ return t.replace(/ /g, '&nbsp;'); }
     function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function render(){
       var st = D.state(), drop = D.drop(), html;
@@ -825,7 +826,7 @@
       var name = esc(drop.name), link = (drop.claimUrl || '/drops') + (D.isList() ? '?k=' + window.DIBS_LIST_KEY : '');
       var card = drop.image ? '<a class="drop-card" href="' + link + '"><img src="' + esc(drop.image) + '" alt="">' + (drop.club ? '<span class="dc-t"><span>' + esc(drop.club) + '</span><span>' + name + '</span></span>' : '') + '<span class="dc-l">' + esc(drop.title || drop.name) + (drop.place ? '<br>' + esc(drop.place) : '') + '</span></a>' : '';
       if (st.kind === 'countdown') html =
-        '<p class="vw-statement">Next drop · ' + name + ' · ' + D.dayLabel(st.open) + '</p>' + cd(st.to - D.now()) +
+        '<p class="vw-statement">Next drop: ' + keep(name) + '<br>' + D.dayLabel(st.open) + ' · 11:11</p>' + cd(st.to - D.now()) +
         '<p class="vw-note">' + (D.isList() ? 'You\'re on the list: you get in at 10:51' : 'List members get in at 10:51 · <a href="#join">Join the list</a>') + '</p>';
       else if (st.kind === 'list') html =
         '<p class="vw-statement"><span class="drop-dot"></span>Live for the list</p>' + cd(st.to - D.now()) +
@@ -834,10 +835,13 @@
         '<p class="vw-statement"><span class="drop-dot"></span>Live now: ' + name + '</p>' +
         '<a class="drop-live" href="' + link + '">Call dibs</a>' +
         '<p class="vw-note" style="margin-top:14px">A limited number. When they\'re gone, they\'re gone.</p>';
+      else if (st.kind === 'closed') html =
+        '<p class="vw-statement">' + keep(name) + ' has closed</p>' +
+        '<p class="vw-note"><a href="#join">Join the list</a> to hear about the next drop first</p>';
       else html =
         '<p class="vw-statement">All claimed</p>' +
         '<p class="vw-note">' + (drop.next ? 'Next drop ' + esc(drop.next) + ' · ' : '') + '<a href="#join">Join the list</a> to get it 20 minutes early</p>';
-      if (st.kind !== 'claimed') html = card + html;
+      if (st.kind === 'countdown' || st.kind === 'list' || st.kind === 'live') html = html + card;
       if (html !== last){ box.innerHTML = html; last = html; }
     }
     render(); setInterval(render, 1000);
