@@ -585,6 +585,41 @@
   #launch.g3.g-done .g-t4{grid-column:2/5;text-align:left}
   @media (max-width:760px){#launch.g3.g-done .g-t4{grid-column:1/4}}
   @media (prefers-reduced-motion:reduce){#launch.g3 .g-dot{animation:none}}
+
+  /* hero with a job (5 Dec): staggered tagline + index into the site; references Merigrove, Phamilia */
+  #top .hero-btns{display:none!important}
+  #top .scrim{background:linear-gradient(180deg,rgba(35,38,18,.38) 0%,rgba(35,38,18,.22) 42%,rgba(20,22,10,.8) 100%)}
+  #top .h-top{position:absolute;left:4vw;right:4vw;top:22vh;z-index:2}
+  #top .h-state{color:#FAF7EF;margin:0;text-transform:uppercase;font-weight:400;font-size:clamp(40px,7.2vw,124px);line-height:.95;letter-spacing:-.01em;z-index:2;text-shadow:0 2px 30px rgba(20,22,10,.35)}
+  #top .h-state span{display:block}
+  #top .h-state span+span{padding-left:18vw}
+  #top .h-side{margin:clamp(16px,1.6vw,26px) 0 0 18vw;max-width:340px;color:#FAF7EF;font-size:13px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;text-shadow:0 1px 14px rgba(20,22,10,.85),0 0 2px rgba(20,22,10,.6)}
+  #top .h-idx{position:absolute;left:4vw;right:4vw;bottom:5vh;display:flex;flex-wrap:wrap;column-gap:3.4vw;row-gap:10px;align-items:baseline;z-index:2}
+  #top .h-idx a{display:flex;align-items:baseline;gap:10px;color:#FAF7EF;text-decoration:none;text-transform:uppercase}
+  #top .h-idx small{font-size:12px;letter-spacing:.12em;opacity:.8}
+  #top .h-idx b{font-weight:400;font-size:clamp(24px,2.9vw,46px);letter-spacing:-.005em;line-height:1}
+  #top .h-idx a:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+  .wall-sec .w-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4vw;margin-top:clamp(28px,3vw,44px);padding-top:16px;border-top:1px solid rgba(250,247,239,.25);text-transform:uppercase;font-size:clamp(11px,.9vw,13px);letter-spacing:.08em;line-height:1.55;color:rgba(250,247,239,.75);max-width:1100px}
+  .wall-sec .w-steps div{display:flex;gap:12px}
+  .wall-sec .w-steps b{font-weight:400;color:#9a9d3a;letter-spacing:.06em;flex:none}
+  .wall-sec .w-how{display:inline-block;margin-top:clamp(18px,2vw,28px);color:#FAF7EF;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid #FAF7EF;padding-bottom:4px;text-decoration:none}
+  #launch .clock-sub{text-transform:uppercase;letter-spacing:.1em;font-size:clamp(12px,1.1vw,15px);opacity:.75;margin-top:8px}
+  .m-br{display:none}
+  @media (max-width:760px){
+    #top .h-top{top:15vh;left:5vw;right:5vw}
+    #top .h-state{font-size:17vw;line-height:.9;letter-spacing:-.02em}
+    #top .h-state span+span{padding-left:14vw;margin-top:.06em}
+    .m-br{display:inline}
+    #top .h-side{margin-left:14vw;font-size:11px;max-width:70vw;margin-top:18px}
+    #top .h-idx{left:5vw;right:5vw;bottom:4vh;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:14px;border-top:1px solid rgba(250,247,239,.35);padding-top:14px}
+    #top .h-idx a{flex-direction:column;gap:2px}
+    #top .h-idx small{font-size:10px}
+    #top .h-idx b{font-size:5.4vw;white-space:nowrap}
+    #top .h-idx a:last-child{grid-column:1/3}
+    #top .scrim{background:linear-gradient(180deg,rgba(35,38,18,.4) 0%,rgba(35,38,18,.25) 40%,rgba(15,17,8,.9) 100%)}
+    .wall-sec .wall{font-size:12.6vw!important;line-height:1.02}
+    .wall-sec .w-steps{grid-template-columns:1fr;gap:10px;margin-top:24px}
+  }
 </style>
 
 
@@ -708,7 +743,9 @@
         <!-- supply a cream/white version of the mark at /logo.svg -->
         <img src="/logo.svg" alt="Dibs">
       </div>
-      <div class="hero-btns"><a class="btn" href="#join">Join the list</a><a class="btn line" href="/partner">Partner with us</a></div>
+      <div class="h-top"><h1 class="h-state"><span>Only <br class="m-br">the ones</span><span>worth <br class="m-br">calling</span></h1>
+      <p class="h-side">Places we'd send our friends to.<br>Picked by people who live here</p></div>
+      <nav class="h-idx" aria-label="Sections"><a href="/drops"><small>Book &rarr;</small><b>Drops</b></a><a href="/features"><small>Read &rarr;</small><b>Features</b></a><a href="/the-short-list"><small>New &rarr;</small><b>The Short List</b></a><a href="#join"><small>First &rarr;</small><b>Join the list</b></a><a href="/partner"><small>Venues &rarr;</small><b>Partner with us</b></a></nav>
     </div>
   </section>
 
@@ -716,7 +753,8 @@
     <div class="inner launch-c">
       <p class="eyebrow">Drops</p>
       <div class="clock">11:11</div>
-      <p class="clock-label">Tue. Thu. Fri. · List members get in at 10:51</p>
+      <p class="clock-label">Every Tue. Thu. Fri. at 11:11, something drops</p>
+      <p class="clock-sub">A place to book, a walk, or a story · List members get in at 10:51</p>
       <div class="vw-block" id="droptime" aria-live="polite">
         <p class="vw-statement">First drops coming soon</p>
         <p class="vw-note">Join the list to get them first</p>
@@ -724,27 +762,15 @@
     </div>
   </section>
 
-<section id="what" class="mock-sec">
-    <div class="mock-two">
-      <div class="mock-photo"><img src="/HOTEL.webp" alt="" loading="lazy"></div>
-      <div class="mock-copy">
-        <p class="mock-drops">Every Tue.&nbsp;Thu.&nbsp;Fri.</p>
-        <h2 class="mock-big">We drop a limited number of Dibs</h2>
-        <p class="mock-lead">Reserved spots at places in Bali worth your time, from the restaurant you keep meaning to try to the pop-up everyone is talking about.</p>
-        <div class="mock-how"><p class="mock-how-label">How it works</p><ol class="mock-steps">
-          <li><span class="mock-n">01</span><span>We tell you what drops, and when.</span></li>
-          <li><span class="mock-n">02</span><span>At drop time, Dibs go live in limited numbers. Pay by card, Apple Pay, bank transfer or QRIS.</span></li>
-          <li><span class="mock-n">03</span><span>Get a voucher with a QR code, then book directly with the place. Valid for 6&nbsp;months unless the drop says otherwise.</span></li>
-        </ol></div>
-      </div>
-    </div>
-  </section>
+
 
 <section class="wall-sec">
     <div class="inner">
       <p class="eyebrow">We drop access to</p>
       <p class="wall"><span>Dinners <i>/</i></span> <span>bars <i>/</i></span> <span>stays <i>/</i></span> <span>wellness <i>/</i></span> <span>art openings <i>/</i></span> <span>supper clubs <i>/</i></span> <span>pop-ups</span></p>
       <p class="wall-note">When they're gone, they're gone.</p>
+      <div class="w-steps"><div><b>01</b>Every Tue. Thu. Fri. at 11:11, something drops. The list hears first, at 10:51</div><div><b>02</b>Call dibs while a limited number lasts. Pay by card, bank transfer or QRIS</div><div><b>03</b>Get a voucher, then book directly with the place. Valid for 6&nbsp;months</div></div>
+      <a class="w-how" href="/drops">How drops work &rarr;</a>
     </div>
   </section>
 
