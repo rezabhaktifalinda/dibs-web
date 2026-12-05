@@ -889,7 +889,7 @@
     /* uneven hairline grid: vertical lines sit on the column edges */
     function lines(){
       var phone = window.innerWidth <= 760;
-      var v = phone ? [22, 68] : [14, 33, 60, 87], h = phone ? [9, 27, 58, 83] : [12, 31, 56, 79, 97], out = '';
+      var v = phone ? [22] : [14, 87], h = phone ? [9, 60] : [12, 52, 94], out = '';
       v.forEach(function(x){ out += '<i class="v" style="left:' + x + '%"></i>'; });
       h.forEach(function(y){ out += '<i class="h" style="top:' + y + '%"></i>'; });
       return out;
