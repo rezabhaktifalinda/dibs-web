@@ -565,7 +565,7 @@
   @media (max-width:760px){
     #launch.g3{min-height:100svh}
     #launch.g3 .g-lines{background-size:33.333% 100%,100% 28vw;background-position:0 0,0 7vw}
-    #launch.g3 h2.g-head{font-size:24vw;margin-top:-1vw}
+    #launch.g3 h2.g-head{font-size:16.4vw;margin:64px 0 0 12px;letter-spacing:-.01em;display:inline-block;max-width:none}
     #launch.g3 .g-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px;padding:44px 0 96px}
     #launch.g3 .g-t{padding:0 16px;font-size:11px}
     #launch.g3 .g-t1{grid-column:1/4}
@@ -580,6 +580,10 @@
     #launch.g3 .g-t4{grid-column:1/4}
     #launch.g3 .g-sign{height:22px;bottom:22px;right:16px}
   }
+  #launch.g3.g-sold h2.g-head{color:#FC4C2C}
+  #launch.g3.g-done .g-win img{filter:grayscale(1) brightness(.8)}
+  #launch.g3.g-done .g-t4{grid-column:2/5;text-align:left}
+  @media (max-width:760px){#launch.g3.g-done .g-t4{grid-column:1/4}}
   @media (prefers-reduced-motion:reduce){#launch.g3 .g-dot{animation:none}}
 </style>
 
@@ -853,30 +857,45 @@
     var box = document.getElementById('droptime'); if (!box || !window.DibsDrop) return;
     var D = window.DibsDrop, last = '', sec = document.getElementById('launch'), plain = sec.innerHTML, built = '';
     function hm(t){ var d = new Date(t + 8 * 3600e3); return D.pad(d.getUTCHours()) + ':' + D.pad(d.getUTCMinutes()); }
+    /* phone: shrink the headline until it fits on one line */
+    function fit(){
+      var h = sec.querySelector('.g-head'); if (!h) return;
+      h.style.fontSize = '';
+      if (window.innerWidth > 760) return;
+      var size = parseFloat(getComputedStyle(h).fontSize), room = sec.clientWidth - 24;
+      while (h.scrollWidth > room && size > 30){ size -= 2; h.style.fontSize = size + 'px'; }
+    }
+    window.addEventListener('resize', function(){ if (sec.classList.contains('g3')) fit(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (sec.classList.contains('g3')) fit(); });
     /* editorial countdown: built once per state, then only the numbers change */
     function g3(st, drop, link){
       var key = st.kind;
       if (built !== key){
         built = key; last = '';
-        var head = st.kind === 'live' ? 'Live now' : st.kind === 'list' ? 'Early drop' : 'Next drop';
+        var head = {live: 'Live now', list: 'Early drop', countdown: 'Next drop', claimed: 'All claimed', closed: 'Closed'}[st.kind];
+        var done = st.kind === 'claimed' || st.kind === 'closed';
         var day = D.dayLabel(st.open).replace(/^(\w{3})\w*/, '$1');
         var t1 = keep(esc(drop.name)) + (drop.title ? ': ' + esc(drop.title) : '') + (drop.place ? '<br>' + esc(drop.place) : '');
-        var t2 = st.kind === 'live' ? 'Open now, while spots last.<br>A limited number, then it\'s gone'
+        var t2 = st.kind === 'claimed' ? 'Every spot has been called.<br>Thank you for showing up'
+               : st.kind === 'closed' ? 'Bookings for this drop<br>have closed'
+               : st.kind === 'live' ? 'Open now, while spots last.<br>A limited number, then it\'s gone'
                : st.kind === 'list' ? (D.isList() ? 'Your early drop: you\'re on the list.<br>Opens to everyone at 11:11' : 'An early drop for the list,<br>through the link in their email.<br>Opens to everyone at 11:11')
                : (D.isList() ? 'You\'re on the list:<br>you get in at 10:51,<br>twenty minutes early' : 'Opens ' + day + ' at 11:11.<br>The list gets in at 10:51,<br>twenty minutes early');
-        var mid = st.kind === 'live'
+        var mid = done ? '' : st.kind === 'live'
           ? '<a class="g-live" href="' + link + '"><span class="g-dot"></span>Call dibs</a>'
           : '<div class="g-clock" role="timer" aria-live="off"></div>';
-        var t4 = st.kind === 'live' ? '<a href="#join">Join the list</a> for the next one'
+        var t4 = done ? '<a href="#join">Join the list</a> to get the next drop<br>20&nbsp;minutes early'
+               : st.kind === 'live' ? '<a href="#join">Join the list</a> for the next one'
                : st.kind === 'list' ? '**A limited number of spots<br><a href="#join">Join the list</a> to get in early next time'
                : '**A limited number of spots<br><a href="' + link + '">See the drop</a> · <a href="#join">Join the list</a>';
-        sec.classList.add('g3');
+        sec.classList.add('g3'); sec.classList.toggle('g-done', done); sec.classList.toggle('g-sold', st.kind === 'claimed');
         sec.innerHTML = '<div class="g-bg" style="background-image:url(\'' + esc(drop.image) + '\')"></div><div class="g-lines"></div>' +
           '<div class="g-in"><h2 class="g-head">' + head + '</h2><div class="g-grid">' +
           '<p class="g-t g-t1">' + t1 + '</p><p class="g-t g-t2">' + t2 + '</p>' +
           (drop.club ? '<p class="g-t g-t3">' + esc(drop.club) + '</p>' : '') +
           '<a class="g-win" href="' + link + '"><img src="' + esc(drop.image) + '" alt="' + esc(drop.title || drop.name) + '"></a>' +
           mid + '<p class="g-t g-t4">' + t4 + '</p></div></div><img class="g-sign" src="/DIBS_LOGO_WHITE.svg" alt="">';
+        fit();
       }
       var c = sec.querySelector('.g-clock'); if (!c) return;
       var p = D.parts(st.to - D.now());
@@ -916,7 +935,7 @@
         '<p class="vw-statement">All claimed</p>' +
         '<p class="vw-note">' + (drop.next ? 'Next drop ' + esc(drop.next) + ' · ' : '') + '<a href="#join">Join the list</a> to get it 20 minutes early</p>';
       if (st.kind === 'countdown' || st.kind === 'list' || st.kind === 'live') html = html + card;
-      if (drop.image && (st.kind === 'countdown' || st.kind === 'list' || st.kind === 'live')) return g3(st, drop, link);
+      if (drop.image) return g3(st, drop, link);
       if (sec.classList.contains('g3')){ sec.classList.remove('g3'); sec.innerHTML = plain; box = document.getElementById('droptime'); last = ''; }
       if (html !== last){ box.innerHTML = html; last = html; }
     }
