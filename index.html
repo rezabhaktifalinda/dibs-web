@@ -543,10 +543,13 @@
   /* drop countdown, editorial version (Gabriel reference, 5 Dec): blurred drop photo, hairline grid, cropped headline */
   #launch.g3{display:block;padding:0;min-height:100svh;overflow:hidden;background:#2f3424;color:#F4EFDF;font-family:'Satoshi','Albert Sans',-apple-system,sans-serif}
   #launch.g3 .g-bg{position:absolute;inset:-40px;background-position:center;background-size:cover;filter:blur(16px) saturate(.55) brightness(.52);transform:scale(1.08)}
-  #launch.g3 .g-lines{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(244,239,223,.38) 1px,transparent 1px),linear-gradient(rgba(244,239,223,.38) 1px,transparent 1px);background-size:20% 100%,100% 18vw;background-position:0 0,0 11vw;pointer-events:none}
+  #launch.g3 .g-lines{position:absolute;inset:0;pointer-events:none}
+  #launch.g3 .g-lines i{position:absolute;background:rgba(244,239,223,.38)}
+  #launch.g3 .g-lines .v{top:0;bottom:0;width:1px}
+  #launch.g3 .g-lines .h{left:0;right:0;height:1px}
   #launch.g3 .g-in{position:relative;z-index:1}
   #launch.g3 h2.g-head{margin:-1.6vw -.6vw 0;font-size:13.6vw;line-height:1;font-weight:400;letter-spacing:0;white-space:nowrap;text-transform:uppercase;color:#F4EFDF}
-  #launch.g3 .g-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:clamp(12px,1.2vw,20px);padding:clamp(30px,3vw,50px) 0 clamp(70px,6vw,100px)}
+  #launch.g3 .g-grid{display:grid;grid-template-columns:14fr 19fr 27fr 27fr 13fr;row-gap:clamp(12px,1.2vw,20px);padding:clamp(30px,3vw,50px) 0 clamp(70px,6vw,100px)}
   #launch.g3 .g-t{margin:0;padding:0 1.2vw;font-size:clamp(11px,.95vw,14px);line-height:1.4;letter-spacing:.06em;font-weight:400;text-transform:uppercase;color:#F4EFDF}
   #launch.g3 .g-t1{grid-column:1/3}
   #launch.g3 .g-t2{grid-column:2/4}
@@ -566,7 +569,7 @@
     #launch.g3{min-height:100svh}
     #launch.g3 .g-lines{background-size:33.333% 100%,100% 28vw;background-position:0 0,0 7vw}
     #launch.g3 h2.g-head{font-size:16.4vw;margin:64px 0 0 12px;letter-spacing:-.01em;display:inline-block;max-width:none}
-    #launch.g3 .g-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px;padding:44px 0 96px}
+    #launch.g3 .g-grid{grid-template-columns:22fr 46fr 32fr;row-gap:34px;padding:44px 0 96px}
     #launch.g3 .g-t{padding:0 16px;font-size:11px}
     #launch.g3 .g-t1{grid-column:1/4}
     #launch.g3 .g-t2{grid-column:2/4;padding-left:10px}
@@ -588,14 +591,14 @@
 
   /* hero with a job (5 Dec): staggered tagline + index into the site; references Merigrove, Phamilia */
   #top .hero-btns{display:none!important}
-  #top .scrim{background:linear-gradient(180deg,rgba(35,38,18,.38) 0%,rgba(35,38,18,.22) 42%,rgba(20,22,10,.8) 100%)}
+  #top .scrim{background:linear-gradient(180deg,rgba(35,38,18,.38) 0%,rgba(35,38,18,.22) 42%,rgba(20,22,10,.82) 100%),radial-gradient(ellipse 45% 30% at 88% 92%,rgba(15,17,8,.75),transparent 70%)}
   #top .h-top{position:absolute;left:4vw;right:4vw;top:22vh;z-index:2}
   #top .h-state{color:#FAF7EF;margin:0;text-transform:uppercase;font-weight:400;font-size:clamp(40px,7.2vw,124px);line-height:.95;letter-spacing:-.01em;z-index:2;text-shadow:0 2px 30px rgba(20,22,10,.35)}
   #top .h-state span{display:block}
   #top .h-state span+span{padding-left:18vw}
-  #top .h-side{margin:clamp(16px,1.6vw,26px) 0 0 18vw;max-width:340px;color:#FAF7EF;font-size:13px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;text-shadow:0 1px 14px rgba(20,22,10,.85),0 0 2px rgba(20,22,10,.6)}
+  #top .h-side{margin:clamp(16px,1.6vw,26px) 0 0 18vw;max-width:380px;color:#FAF7EF;font-size:15px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;text-shadow:0 1px 14px rgba(20,22,10,.85),0 0 2px rgba(20,22,10,.6)}
   #top .h-idx{position:absolute;left:4vw;right:4vw;bottom:5vh;display:flex;flex-wrap:wrap;column-gap:3.4vw;row-gap:10px;align-items:baseline;z-index:2}
-  #top .h-idx a{display:flex;align-items:baseline;gap:10px;color:#FAF7EF;text-decoration:none;text-transform:uppercase}
+  #top .h-idx a{display:flex;align-items:baseline;gap:10px;color:#FAF7EF;text-decoration:none;text-transform:uppercase;text-shadow:0 1px 18px rgba(15,17,8,.9),0 0 3px rgba(15,17,8,.6)}
   #top .h-idx small{font-size:12px;letter-spacing:.12em;opacity:.8}
   #top .h-idx b{font-weight:400;font-size:clamp(24px,2.9vw,46px);letter-spacing:-.005em;line-height:1}
   #top .h-idx a:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
@@ -610,7 +613,7 @@
     #top .h-state{font-size:17vw;line-height:.9;letter-spacing:-.02em}
     #top .h-state span+span{padding-left:14vw;margin-top:.06em}
     .m-br{display:inline}
-    #top .h-side{margin-left:14vw;font-size:11px;max-width:70vw;margin-top:18px}
+    #top .h-side{margin-left:14vw;font-size:12px;max-width:72vw;margin-top:18px}
     #top .h-idx{left:5vw;right:5vw;bottom:4vh;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:14px;border-top:1px solid rgba(250,247,239,.35);padding-top:14px}
     #top .h-idx a{flex-direction:column;gap:2px}
     #top .h-idx small{font-size:10px}
@@ -883,6 +886,14 @@
     var box = document.getElementById('droptime'); if (!box || !window.DibsDrop) return;
     var D = window.DibsDrop, last = '', sec = document.getElementById('launch'), plain = sec.innerHTML, built = '';
     function hm(t){ var d = new Date(t + 8 * 3600e3); return D.pad(d.getUTCHours()) + ':' + D.pad(d.getUTCMinutes()); }
+    /* uneven hairline grid: vertical lines sit on the column edges */
+    function lines(){
+      var phone = window.innerWidth <= 760;
+      var v = phone ? [22, 68] : [14, 33, 60, 87], h = phone ? [9, 27, 58, 83] : [12, 31, 56, 79, 97], out = '';
+      v.forEach(function(x){ out += '<i class="v" style="left:' + x + '%"></i>'; });
+      h.forEach(function(y){ out += '<i class="h" style="top:' + y + '%"></i>'; });
+      return out;
+    }
     /* phone: shrink the headline until it fits on one line */
     function fit(){
       var h = sec.querySelector('.g-head'); if (!h) return;
@@ -915,7 +926,7 @@
                : st.kind === 'list' ? '**A limited number of spots<br><a href="#join">Join the list</a> to get in early next time'
                : '**A limited number of spots<br><a href="' + link + '">See the drop</a> · <a href="#join">Join the list</a>';
         sec.classList.add('g3'); sec.classList.toggle('g-done', done); sec.classList.toggle('g-sold', st.kind === 'claimed');
-        sec.innerHTML = '<div class="g-bg" style="background-image:url(\'' + esc(drop.image) + '\')"></div><div class="g-lines"></div>' +
+        sec.innerHTML = '<div class="g-bg" style="background-image:url(\'' + esc(drop.image) + '\')"></div><div class="g-lines" aria-hidden="true">' + lines() + '</div>' +
           '<div class="g-in"><h2 class="g-head">' + head + '</h2><div class="g-grid">' +
           '<p class="g-t g-t1">' + t1 + '</p><p class="g-t g-t2">' + t2 + '</p>' +
           (drop.club ? '<p class="g-t g-t3">' + esc(drop.club) + '</p>' : '') +
