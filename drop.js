@@ -22,7 +22,7 @@ window.DIBS_DROP = {
   name: 'Sidequest 01',
   date: '2026-12-06',
   claimUrl: '/drops/sidequest-01',
-  club: 'Mosey Club price',
+  club: 'With Mosey Club',
   title: 'A slow Sunday in Ubud',
   image: '/sidequest-01/tile.webp',
   place: 'Kula Mani · Sun 13 Dec',
@@ -68,7 +68,8 @@ window.DIBS_LIST_KEY = 'calldibs';
       date: d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()),
       claimUrl: (drop && drop.claimUrl) || '#',
       claimed: preview === 'claimed',
-      next: (drop && drop.next) || 'Thursday 11:11'
+      next: (drop && drop.next) || 'Thursday 11:11',
+      club: drop && drop.club, title: drop && drop.title, image: drop && drop.image, place: drop && drop.place
     };
     shift = dropTime(drop.date) - t11;  // keep the sample exactly where we placed it
     if (preview === 'list') isList = false;
@@ -78,7 +79,8 @@ window.DIBS_LIST_KEY = 'calldibs';
   function state(){
     if (!drop) return {kind: 'none'};
     var open = dropTime(drop.date), listOpen = open - LIST_EARLY, t = now();
-    if (drop.claimed || (drop.closes && t > Date.parse(drop.closes))) return {kind: 'claimed'};
+    if (drop.claimed) return {kind: 'claimed'};
+    if (drop.closes && t > Date.parse(drop.closes)) return {kind: 'closed'};
     if (t < listOpen) return {kind: 'countdown', to: isList ? listOpen : open, open: open};
     if (t < open) return isList ? {kind: 'live', open: open} : {kind: 'list', to: open, open: open};
     return {kind: 'live', open: open};
