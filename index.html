@@ -894,8 +894,9 @@
       if (!box || !win) return;
       var phone = window.innerWidth <= 760, top = sec.getBoundingClientRect().top, H = sec.offsetHeight;
       var w = win.getBoundingClientRect(), hd = head.getBoundingClientRect();
-      var v = phone ? [45] : [14, 45, 87];
-      var h = [hd.bottom - top + (phone ? 10 : 14), w.top - top, w.bottom - top, H - (phone ? 70 : 28)];
+      /* lines cross behind the photo instead of framing it */
+      var v = phone ? [38] : [9, 41, 93];
+      var h = [hd.bottom - top + (phone ? 10 : 14), w.top - top - (phone ? 34 : 58), w.top - top + w.height * 0.64, H - (phone ? 70 : 28)];
       var out = '';
       v.forEach(function(x){ out += '<i class="v" style="left:' + x + '%"></i>'; });
       h.forEach(function(y){ out += '<i class="h" style="top:' + Math.round(y) + 'px"></i>'; });
