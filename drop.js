@@ -22,7 +22,7 @@ window.DIBS_DROP = {
   name: 'Sidequest 01',
   date: '2026-12-06',
   claimUrl: '/drops/sidequest-01',
-  club: 'Mosey Club price',
+  club: 'With Mosey Club',
   title: 'A slow Sunday in Ubud',
   image: '/sidequest-01/tile.webp',
   place: 'Kula Mani · Sun 13 Dec',
