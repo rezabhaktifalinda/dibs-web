@@ -4,75 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Dibs · hero tuner</title>
+<title>Dibs · section 1 editor</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;background:#232612;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif}
   iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
-  .panel{position:fixed;right:12px;bottom:12px;z-index:9;width:min(320px,calc(100% - 24px));background:rgba(250,247,239,.96);color:#232612;border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px}
-  .panel h2{font-size:13px;font-weight:600;letter-spacing:.04em;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+  .panel{position:fixed;right:12px;bottom:12px;z-index:9;width:min(330px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:rgba(250,247,239,.97);color:#232612;border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px}
+  .panel h2{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
   .panel h2 button{font:inherit;font-weight:400;font-size:12px;background:none;border:0;color:#737700;cursor:pointer}
-  .row{margin:10px 0}
-  .row label{display:flex;justify-content:space-between;margin-bottom:4px}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px}
+  .tabs button,.seg button{font:inherit;font-size:12px;padding:7px 0;border:1px solid #232612;background:transparent;border-radius:6px;cursor:pointer;color:#232612}
+  .tabs button.on,.seg button.on{background:#232612;color:#FAF7EF}
+  .hint{font-size:11px;color:#6B6A5E;margin:6px 0 4px;line-height:1.4}
+  .row{margin:9px 0}
+  .row label{display:flex;justify-content:space-between;margin-bottom:3px}
   .row label b{font-weight:600}
   input[type=range]{width:100%;accent-color:#737700}
-  .seg{display:flex;gap:6px}
-  .seg button{flex:1;font:inherit;padding:7px 0;border:1px solid #232612;background:transparent;border-radius:6px;cursor:pointer}
-  .seg button.on{background:#232612;color:#FAF7EF}
-  .go{margin-top:12px;width:100%;font:inherit;font-weight:600;padding:11px;border:0;border-radius:8px;background:#737700;color:#FAF7EF;cursor:pointer}
-  .ok{margin-top:8px;font-size:12px;color:#737700;min-height:16px;text-align:center}
+  .seg{display:flex;gap:6px}.seg button{flex:1}
+  .btns{display:flex;gap:6px;margin-top:12px}
+  .btns button{flex:1;font:inherit;font-weight:600;padding:10px;border:0;border-radius:8px;cursor:pointer}
+  .go{background:#737700;color:#FAF7EF}.reset{background:#E9EAD0;color:#232612}
+  .ok{margin-top:8px;font-size:12px;color:#737700;min-height:16px;text-align:center;word-break:break-word}
   .panel.min .body{display:none}
+  .only{display:none}.only.show{display:block}
 </style>
 </head>
 <body>
 <iframe id="f" src="/" title="Front page"></iframe>
 <div class="panel" id="p">
-  <h2>Hero tuner <button id="hide" type="button">Hide</button></h2>
+  <h2>Section 1 editor <button id="hide" type="button">Hide</button></h2>
   <div class="body">
-    <div class="row"><label>Tagline size <b id="v1"></b></label><input id="s1" type="range" min="60" max="130" step="1"></div>
-    <div class="row"><label>Tagline weight</label><div class="seg" data-k="tw"><button data-v="300">Thin</button><button data-v="400">Regular</button></div></div>
-    <div class="row"><label>Links size <b id="v2"></b></label><input id="s2" type="range" min="40" max="140" step="1"></div>
-    <div class="row"><label>Links weight</label><div class="seg" data-k="lw"><button data-v="300">Thin</button><button data-v="400">Regular</button></div></div>
-    <div class="row"><label>Small text size <b id="v3"></b></label><input id="s3" type="range" min="80" max="140" step="1"></div>
-    <button class="go" id="copy" type="button">Copy my settings</button>
+    <div class="tabs" id="tabs"><button data-e="tag" class="on">Tagline</button><button data-e="side">Small text</button><button data-e="links">Links</button><button data-e="logo">Logo</button></div>
+    <p class="hint">Drag the selected part on the page to move it. Sliders change only the part you picked.</p>
+    <div class="row txt"><label>Size <b id="vs"></b></label><input id="s" type="range" min="40" max="160" step="1"></div>
+    <div class="row txt"><label>Weight</label><div class="seg" id="w"><button data-v="300">Thin</button><button data-v="400">Regular</button></div></div>
+    <div class="row txt"><label>Line spacing <b id="vl"></b></label><input id="l" type="range" min="70" max="200" step="1"></div>
+    <div class="row txt"><label>Letter spacing <b id="vk"></b></label><input id="k" type="range" min="-6" max="30" step="1"></div>
+    <div class="row only" id="indentRow"><label>Second line indent <b id="vi"></b></label><input id="i" type="range" min="0" max="40" step="1"></div>
+    <div class="row only" id="gapRow"><label>Space between links <b id="vg"></b></label><input id="g" type="range" min="0" max="200" step="1"></div>
+    <div class="row only" id="logoRow"><label>Logo size <b id="vz"></b></label><input id="z" type="range" min="50" max="200" step="1"></div>
+    <div class="btns"><button class="reset" id="reset" type="button">Reset this part</button><button class="go" id="copy" type="button">Copy my settings</button></div>
     <p class="ok" id="ok"></p>
   </div>
 </div>
 <script>
-  /* 100% = the size on the current preview. Values are % of today's size. */
-  var st = {t: 100, tw: '400', l: 100, lw: '400', s: 100};
+  var SEL = {tag: '#top .h-state', side: '#top .h-side', links: '#top .h-idx', logo: '#top .logo'};
+  var TXT = {tag: '#top .h-state', side: '#top .h-side', links: '#top .h-idx b'};
+  function base(){ return {size: 100, weight: '', line: 100, track: 0, x: 0, y: 0, indent: -1, gap: 100, logo: 100}; }
+  var st = {tag: base(), side: base(), links: base(), logo: base()}, cur = 'tag';
   var f = document.getElementById('f');
+  function doc(){ try { return f.contentDocument; } catch(e){ return null; } }
   function css(){
-    var t = st.t / 100, l = st.l / 100, s = st.s / 100;
-    return '#top .h-state{font-size:calc(clamp(34px,5.6vw,96px) * ' + t + ') !important;font-weight:' + st.tw + ' !important}' +
-      '@media (max-width:760px){#top .h-state{font-size:calc(13.5vw * ' + t + ') !important}}' +
-      '#top .h-idx b{font-size:calc(clamp(20px,2.1vw,34px) * ' + l + ') !important;font-weight:' + st.lw + ' !important}' +
-      '@media (max-width:760px){#top .h-idx b{font-size:calc(5.4vw * ' + l + ') !important}}' +
-      '#top .h-side{font-size:calc(15px * ' + s + ') !important}' +
-      '@media (max-width:760px){#top .h-side{font-size:calc(12px * ' + s + ') !important}}' +
-      '#launch,#cookie-banner,.cookie,.pop,[class*=popup]{} ';
+    var out = '', d = doc(); if (!d) return '';
+    Object.keys(st).forEach(function(k){
+      var s = st[k];
+      if (s.x || s.y) out += SEL[k] + '{translate:' + s.x + 'px ' + s.y + 'px !important}';
+      if (TXT[k]){
+        var el = d.querySelector(TXT[k]); if (!el) return;
+        if (!el.dataset.fs){ var cs = d.defaultView.getComputedStyle(el); el.dataset.fs = parseFloat(cs.fontSize); el.dataset.lh = parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) || 1.2; el.dataset.ls = parseFloat(cs.letterSpacing) / parseFloat(cs.fontSize) || 0; }
+        var fs = el.dataset.fs * s.size / 100, lh = el.dataset.lh * s.line / 100, ls = (+el.dataset.ls) + s.track / 100;
+        out += TXT[k] + '{font-size:' + fs.toFixed(1) + 'px !important;line-height:' + lh.toFixed(3) + ' !important;letter-spacing:' + ls.toFixed(3) + 'em !important' + (s.weight ? ';font-weight:' + s.weight + ' !important' : '') + '}';
+      }
+      if (k === 'tag' && s.indent >= 0) out += '#top .h-state span+span{padding-left:' + s.indent + 'vw !important}';
+      if (k === 'links' && s.gap !== 100){ var a = d.querySelector('#top .h-idx'); if (a && !a.dataset.cg){ var c = d.defaultView.getComputedStyle(a); a.dataset.cg = parseFloat(c.columnGap) || 0; a.dataset.rg = parseFloat(c.rowGap) || 0; } out += '#top .h-idx{column-gap:' + (a.dataset.cg * s.gap / 100).toFixed(1) + 'px !important;row-gap:' + (a.dataset.rg * s.gap / 100).toFixed(1) + 'px !important}'; }
+      if (k === 'logo' && s.logo !== 100){ var im = d.querySelector('#top .logo img'); if (im && !im.dataset.h) im.dataset.h = im.getBoundingClientRect().height; out += '#top .logo img{height:' + (im.dataset.h * s.logo / 100).toFixed(1) + 'px !important}'; }
+    });
+    out += '#top a{pointer-events:none !important}' + SEL[cur] + '{outline:1px dashed rgba(250,247,239,.7);outline-offset:6px;cursor:move}';
+    return out;
   }
   function apply(){
-    document.getElementById('v1').textContent = st.t + '%';
-    document.getElementById('v2').textContent = st.l + '%';
-    document.getElementById('v3').textContent = st.s + '%';
-    document.querySelectorAll('.seg').forEach(function(g){ g.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.v === st[g.dataset.k]); }); });
-    try {
-      var d = f.contentDocument; if (!d) return;
-      var el = d.getElementById('tuner-css');
-      if (!el){ el = d.createElement('style'); el.id = 'tuner-css'; d.head.appendChild(el); }
-      el.textContent = css();
-    } catch(e){}
+    var s = st[cur], isTxt = !!TXT[cur];
+    document.querySelectorAll('.txt').forEach(function(r){ r.style.display = isTxt ? '' : 'none'; });
+    document.getElementById('indentRow').classList.toggle('show', cur === 'tag');
+    document.getElementById('gapRow').classList.toggle('show', cur === 'links');
+    document.getElementById('logoRow').classList.toggle('show', cur === 'logo');
+    set('s', s.size, s.size + '%', 'vs'); set('l', s.line, s.line + '%', 'vl'); set('k', s.track, (s.track > 0 ? '+' : '') + s.track, 'vk');
+    set('i', s.indent < 0 ? (innerWidth <= 760 ? 14 : 18) : s.indent, (s.indent < 0 ? 'as now' : s.indent + '%'), 'vi');
+    set('g', s.gap, s.gap + '%', 'vg'); set('z', s.logo, s.logo + '%', 'vz');
+    document.querySelectorAll('#w button').forEach(function(b){ b.classList.toggle('on', b.dataset.v === s.weight); });
+    document.querySelectorAll('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.e === cur); });
+    var d = doc(); if (!d || !d.head) return;
+    var el = d.getElementById('tuner-css'); if (!el){ el = d.createElement('style'); el.id = 'tuner-css'; d.head.appendChild(el); }
+    el.textContent = css();
   }
-  [['s1','t'],['s2','l'],['s3','s']].forEach(function(p){ var i = document.getElementById(p[0]); i.value = st[p[1]]; i.addEventListener('input', function(){ st[p[1]] = +i.value; apply(); }); });
-  document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ st[b.parentNode.dataset.k] = b.dataset.v; apply(); }); });
-  f.addEventListener('load', apply);
+  function set(id, v, label, lid){ document.getElementById(id).value = v; document.getElementById(lid).textContent = label; }
+  [['s','size'],['l','line'],['k','track'],['i','indent'],['g','gap'],['z','logo']].forEach(function(p){
+    document.getElementById(p[0]).addEventListener('input', function(){ st[cur][p[1]] = +this.value; apply(); });
+  });
+  document.querySelectorAll('#w button').forEach(function(b){ b.addEventListener('click', function(){ st[cur].weight = b.dataset.v; apply(); }); });
+  document.querySelectorAll('#tabs button').forEach(function(b){ b.addEventListener('click', function(){ cur = b.dataset.e; apply(); }); });
+  document.getElementById('reset').addEventListener('click', function(){ st[cur] = base(); apply(); });
+  /* drag the selected part inside the page */
+  function hook(){
+    var d = doc(); if (!d) return; var drag = null;
+    d.addEventListener('pointerdown', function(e){
+      var t = d.querySelector(SEL[cur]); if (!t || !t.contains(e.target)) return;
+      e.preventDefault(); drag = {x: e.clientX, y: e.clientY, ox: st[cur].x, oy: st[cur].y};
+      try { t.setPointerCapture(e.pointerId); } catch(_){}
+    }, true);
+    d.addEventListener('pointermove', function(e){ if (!drag) return; e.preventDefault(); st[cur].x = Math.round(drag.ox + e.clientX - drag.x); st[cur].y = Math.round(drag.oy + e.clientY - drag.y); apply(); }, true);
+    d.addEventListener('pointerup', function(){ drag = null; }, true);
+    d.addEventListener('pointercancel', function(){ drag = null; }, true);
+    var s = d.createElement('style'); s.textContent = '#top{touch-action:none}'; d.head.appendChild(s);
+  }
+  f.addEventListener('load', function(){ hook(); apply(); });
   document.getElementById('hide').addEventListener('click', function(){ var p = document.getElementById('p'); p.classList.toggle('min'); this.textContent = p.classList.contains('min') ? 'Show' : 'Hide'; });
   document.getElementById('copy').addEventListener('click', function(){
-    var txt = 'Hero settings: tagline ' + st.t + '% ' + (st.tw === '300' ? 'thin' : 'regular') + ', links ' + st.l + '% ' + (st.lw === '300' ? 'thin' : 'regular') + ', small text ' + st.s + '%';
-    var ok = document.getElementById('ok');
-    function done(){ ok.textContent = 'Copied. Paste it in the chat.'; }
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function(){ ok.textContent = txt; }); else ok.textContent = txt;
+    var names = {tag: 'Tagline', side: 'Small text', links: 'Links', logo: 'Logo'}, lines = ['Section 1 settings (' + (innerWidth <= 760 ? 'phone' : 'desktop') + ', screen ' + innerWidth + 'px wide):'];
+    Object.keys(st).forEach(function(k){
+      var s = st[k], b = base(), parts = [];
+      if (s.size !== 100 && TXT[k]) parts.push('size ' + s.size + '%');
+      if (s.weight) parts.push(s.weight === '300' ? 'thin' : 'regular');
+      if (s.line !== 100 && TXT[k]) parts.push('line spacing ' + s.line + '%');
+      if (s.track && TXT[k]) parts.push('letter spacing ' + (s.track > 0 ? '+' : '') + s.track);
+      if (k === 'tag' && s.indent >= 0) parts.push('second line indent ' + s.indent + '%');
+      if (k === 'links' && s.gap !== 100) parts.push('space between ' + s.gap + '%');
+      if (k === 'logo' && s.logo !== 100) parts.push('logo ' + s.logo + '%');
+      if (s.x || s.y) parts.push('moved ' + s.x + 'px right, ' + s.y + 'px down');
+      if (parts.length) lines.push('- ' + names[k] + ': ' + parts.join(', '));
+    });
+    if (lines.length === 1) lines.push('- no changes');
+    var txt = lines.join('\n'), ok = document.getElementById('ok');
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ ok.textContent = 'Copied. Paste it in the chat.'; }, function(){ ok.textContent = txt; }); else ok.textContent = txt;
   });
   apply();
 </script>
