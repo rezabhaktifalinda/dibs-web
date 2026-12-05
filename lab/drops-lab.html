@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dibs drops page sketch</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Satoshi',-apple-system,sans-serif;text-transform:uppercase;background:#FAF7EF;color:#232612;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* 1 · now: the countdown already built */
+  .now{position:relative;min-height:100vh;overflow:hidden;background:#2f3424;color:#F4EFDF}
+  .now .bg{position:absolute;inset:-40px;background:url(tile.webp) center/cover;filter:blur(16px) saturate(.55) brightness(.52);transform:scale(1.08)}
+  .now .ln{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(244,239,223,.38) 1px,transparent 1px),linear-gradient(rgba(244,239,223,.38) 1px,transparent 1px);background-size:20% 100%,100% 18vw;background-position:0 0,0 11vw}
+  .now h2{position:relative;margin:-1.6vw -.6vw 0;font-size:13.6vw;font-weight:400;line-height:1;white-space:nowrap}
+  .now .row{position:relative;display:grid;grid-template-columns:repeat(5,1fr);padding:3vw 0 0}
+  .now .t{font-size:13px;letter-spacing:.06em;line-height:1.4;padding:0 1.2vw}
+  .now .win{grid-column:2/5;margin:1.4vw 1.2vw 0;aspect-ratio:3.2/1;border:1.5px solid rgba(244,239,223,.9);overflow:hidden}
+  .now .win img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .now .clk{grid-column:2/5;display:grid;grid-template-columns:repeat(3,1fr);padding:1vw 1.2vw 0}
+  .now .clk b{display:block;font-weight:400;font-size:6.4vw;line-height:.9}
+  .now .clk small{font-size:12px}
+  .tag{position:absolute;left:16px;bottom:16px;font-size:11px;letter-spacing:.12em;background:#F4EFDF;color:#232612;padding:6px 10px}
+
+  /* 2 · the record: every drop as a numbered line, like the index of a magazine */
+  .rec{padding:7vw 0 5vw}
+  .rec .top{display:flex;justify-content:space-between;align-items:flex-end;padding:0 2.4vw 2vw;border-bottom:1px solid #232612}
+  .rec h3{font-weight:300;font-size:clamp(56px,9vw,150px);line-height:.85;letter-spacing:-.01em}
+  .rec .count{font-size:13px;letter-spacing:.12em;text-align:right;line-height:1.6}
+  .rec .head,.rec .r{display:grid;grid-template-columns:8vw 1.6fr 1fr 1fr 1fr 40px;align-items:baseline;gap:2vw;padding:0 2.4vw}
+  .rec .head{padding-top:14px;padding-bottom:14px;font-size:11px;letter-spacing:.16em;color:#6B6A5E;border-bottom:1px solid rgba(35,38,18,.25)}
+  .rec .r{position:relative;padding-top:2.2vw;padding-bottom:2.2vw;border-bottom:1px solid rgba(35,38,18,.25);text-decoration:none;font-size:clamp(14px,1.25vw,19px);letter-spacing:.04em}
+  .rec .r .n{font-size:clamp(34px,4vw,64px);font-weight:300;line-height:.9}
+  .rec .r .nm{font-size:clamp(20px,2.1vw,34px);font-weight:400;line-height:1}
+  .rec .r .st{font-size:12px;letter-spacing:.14em}
+  .rec .r .st.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#737700;margin-right:8px;vertical-align:1px}
+  .rec .r .st.gone{color:#FC4C2C}
+  .rec .r .go{font-size:22px;text-align:right}
+  .rec .r:hover{background:#232612;color:#FAF7EF}
+  .rec .r .pv{position:absolute;right:12vw;top:50%;width:min(300px,22vw);aspect-ratio:4/5;object-fit:cover;transform:translateY(-50%) rotate(-2deg);opacity:0;pointer-events:none;transition:opacity .2s;z-index:2;box-shadow:0 24px 40px -20px rgba(0,0,0,.5)}
+  .rec .r:hover .pv,.rec .r.show .pv{opacity:1}
+  .rec .r.show{background:#232612;color:#FAF7EF}
+  .rec .r.soon{color:#9a9888}
+  .rec .r.soon .nm{font-weight:300}
+  .rec .thumb{display:none}
+
+  /* 3 · what we are: one statement on olive */
+  .say{background:#737700;color:#FAF7EF;padding:9vw 2.4vw;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end}
+  .say p.big{font-size:clamp(26px,3.1vw,52px);font-weight:300;line-height:1.08;letter-spacing:-.005em}
+  .say p.small{font-size:13px;letter-spacing:.1em;line-height:1.7;max-width:420px;justify-self:end}
+
+  /* 4 · join: the logo as the closing image */
+  .end{padding:6vw 2.4vw 2.4vw;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end}
+  .end form{display:flex;flex-direction:column;gap:14px;max-width:440px}
+  .end label{font-size:11px;letter-spacing:.16em;color:#6B6A5E}
+  .end input{font:inherit;font-size:16px;text-transform:none;border:0;border-bottom:1px solid #232612;background:transparent;padding:10px 0}
+  .end button{font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;background:#737700;color:#FAF7EF;border:0;padding:16px}
+  .end .links{font-size:11px;letter-spacing:.14em;display:flex;gap:22px;justify-content:flex-end}
+  .logo{display:block;width:calc(100% - 4.8vw);margin:4vw 2.4vw 2.4vw}
+
+  @media (max-width:760px){
+    .now{min-height:auto;padding-bottom:40px}
+    .now h2{font-size:16.4vw;margin:64px 0 0 12px}
+    .now .row{grid-template-columns:repeat(3,1fr);padding-top:20px}
+    .now .t{grid-column:1/4;font-size:11px;padding:0 16px;margin-bottom:8px}
+    .now .win{grid-column:1/4;margin:10px 16px 0;aspect-ratio:4/3}
+    .now .clk{grid-column:1/4;padding:12px 16px 0}
+    .now .clk b{font-size:13.5vw}
+    .now .clk small{font-size:10px}
+    .rec{padding:56px 0 40px}
+    .rec .top{padding:0 16px 16px}
+    .rec .head{display:none}
+    .rec .r{grid-template-columns:64px 1fr 22px;row-gap:6px;padding:16px}
+    .rec .r .thumb{display:block;grid-row:1/4;width:64px;aspect-ratio:4/5;object-fit:cover}
+    .rec .r .n{display:none}
+    .rec .r .nm{grid-column:2;font-size:20px}
+    .rec .r .pl,.rec .r .dt,.rec .r .st{grid-column:2;font-size:11px;letter-spacing:.12em}
+    .rec .r .go{grid-column:3;grid-row:1}
+    .rec .r .pv{display:none}
+    .rec .r.show{background:none;color:inherit}
+    .say{grid-template-columns:1fr;padding:64px 16px}
+    .say p.small{justify-self:start}
+    .end{grid-template-columns:1fr;padding:48px 16px 16px}
+    .end .links{justify-content:flex-start;flex-wrap:wrap}
+    .logo{width:calc(100% - 32px);margin:32px 16px 16px}
+  }
+</style>
+</head>
+<body>
+
+<section class="now">
+  <div class="bg"></div><div class="ln"></div>
+  <h2>Next drop</h2>
+  <div class="row">
+    <p class="t">Drop 002 · Sidequest 01: a slow Sunday in Ubud<br>Opens Sun 6 Dec at 11:11. The list gets in at 10:51</p>
+    <div class="win"><img src="tile.webp" alt=""></div>
+    <div class="clk num"><div><b data-u="h">21</b><small>Hours</small></div><div><b data-u="m">00</b><small>Mins</small></div><div><b data-u="s">00</b><small>Secs</small></div></div>
+  </div>
+  <span class="tag">1 · Now (already built)</span>
+</section>
+
+<section class="rec">
+  <div class="top"><h3>The record</h3><p class="count num">002 drops<br>since Nov 2026</p></div>
+  <div class="head"><span>No.</span><span>Drop</span><span>Where</span><span>When</span><span>Status</span><span></span></div>
+  <a class="r soon" href="#"><img class="thumb" src="DIBS_LOGO_OLIVE.svg" alt="" style="object-fit:contain;padding:10px;background:#E9EAD0"><span class="n num">003</span><span class="nm">Next drop</span><span class="pl">Announced on the list first</span><span class="dt"></span><span class="st">Soon</span><span class="go">+</span></a>
+  <a class="r show" href="#"><img class="thumb" src="tile.webp" alt=""><span class="n num">002</span><span class="nm">Sidequest 01</span><span class="pl">Kula Mani, Ubud</span><span class="dt num">Sun 13 Dec</span><span class="st live">Opens 6 Dec · 11:11</span><span class="go">&rarr;</span><img class="pv" src="tile.webp" alt=""></a>
+  <a class="r" href="#"><img class="thumb" src="walk-to-table-vol-1-tile.webp" alt=""><span class="n num">001</span><span class="nm">Walk To Table Vol 1</span><span class="pl">Seseh</span><span class="dt num">Sun 22 Nov</span><span class="st gone">All claimed</span><span class="go">&rarr;</span><img class="pv" src="walk-to-table-vol-1-tile.webp" alt=""></a>
+</section>
+
+<section class="say">
+  <p class="big">Every Tue. Thu. Fri. at 11:11, we drop a limited number of Dibs on places in Bali worth your time</p>
+  <p class="small">Picked by people who live here. The list gets in twenty minutes early, at 10:51</p>
+</section>
+
+<section class="end">
+  <form onsubmit="return false"><label>Join the list</label><input type="email" placeholder="Email address"><button>Call dibs</button></form>
+  <div class="links"><a href="#">Instagram</a><a href="#">Partner with us</a><a href="#">Terms of use</a><a href="#">Privacy policy</a></div>
+</section>
+<img class="logo" src="DIBS_LOGO_OLIVE.svg" alt="Dibs">
+
+<script>
+  var OPENS = Date.UTC(2026, 11, 6, 3, 11);
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function tick(){ var s = Math.max(0, Math.floor((OPENS - Date.now()) / 1000));
+    var m = {h: pad(Math.floor(s / 3600)), m: pad(Math.floor(s % 3600 / 60)), s: pad(s % 60)};
+    document.querySelectorAll('[data-u]').forEach(function(e){ e.textContent = m[e.dataset.u]; }); }
+  tick(); setInterval(tick, 1000);
+  document.querySelectorAll('.rec .r').forEach(function(r){ r.addEventListener('mouseenter', function(){ document.querySelectorAll('.rec .r.show').forEach(function(x){ x.classList.remove('show'); }); }); });
+</script>
+</body>
+</html>
