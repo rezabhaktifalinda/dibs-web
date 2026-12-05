@@ -540,7 +540,49 @@
   #launch .vw-note a{color:inherit;text-underline-offset:3px}
   @keyframes dropPulse{50%{opacity:.25}}
   @media (prefers-reduced-motion:reduce){#launch .drop-dot{animation:none}}
+  /* drop countdown, editorial version (Gabriel reference, 5 Dec): blurred drop photo, hairline grid, cropped headline */
+  #launch.g3{display:block;padding:0;min-height:max(100svh,72vw);overflow:hidden;background:#2f3424;color:#F4EFDF;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+  #launch.g3 .g-bg{position:absolute;inset:-40px;background-position:center;background-size:cover;filter:blur(16px) saturate(.55) brightness(.6);transform:scale(1.08)}
+  #launch.g3 .g-lines{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(244,239,223,.38) 1px,transparent 1px),linear-gradient(rgba(244,239,223,.38) 1px,transparent 1px);background-size:20% 100%,100% 18vw;background-position:0 0,0 11vw;pointer-events:none}
+  #launch.g3 .g-in{position:relative;z-index:1}
+  #launch.g3 h2.g-head{margin:-1.4vw -.6vw 0;font-size:13.6vw;line-height:1;font-weight:400;letter-spacing:.015em;white-space:nowrap;text-transform:uppercase;color:#F4EFDF}
+  #launch.g3 .g-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:clamp(40px,5.6vw,88px);padding:clamp(48px,6vw,96px) 0 clamp(80px,8vw,130px)}
+  #launch.g3 .g-t{margin:0;padding:0 1.2vw;font-size:clamp(11px,.95vw,14px);line-height:1.35;letter-spacing:.02em;text-transform:uppercase;color:#F4EFDF}
+  #launch.g3 .g-t1{grid-column:1/3}
+  #launch.g3 .g-t2{grid-column:2/4}
+  #launch.g3 .g-t3{grid-column:3/5;margin-bottom:calc(-1 * clamp(26px,3.6vw,60px))}
+  #launch.g3 .g-win{grid-column:2/5;display:block;margin:0 1.2vw;aspect-ratio:3/1;border:1.5px solid rgba(244,239,223,.9);overflow:hidden}
+  #launch.g3 .g-win img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;transition:transform .8s ease}
+  #launch.g3 .g-win:hover img{transform:scale(1.03)}
+  #launch.g3 .g-clock{grid-column:2/5;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));padding:0 1.2vw;margin-top:calc(-1 * clamp(14px,2.4vw,40px))}
+  #launch.g3 .g-clock b{display:block;font-weight:300;font-size:6.4vw;line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  #launch.g3 .g-clock small{display:block;margin-top:.8vw;font-size:clamp(10px,.85vw,13px);letter-spacing:.02em;text-transform:uppercase}
+  #launch.g3 .g-live{grid-column:2/5;justify-self:start;margin:calc(-1 * clamp(14px,2.4vw,40px)) 1.2vw 0;font-size:6.4vw;line-height:.95;font-weight:300;letter-spacing:-.02em;color:#F4EFDF;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+  #launch.g3 .g-dot{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#F4EFDF;margin-right:.18em;vertical-align:.2em;animation:dropPulse 1.4s ease-in-out infinite}
+  #launch.g3 .g-t4{grid-column:4/6;text-align:right}
+  #launch.g3 .g-t4 a{color:#F4EFDF;text-underline-offset:3px}
+  #launch.g3 .g-sign{position:absolute;right:4vw;bottom:2.6vw;height:clamp(20px,2.6vw,38px);z-index:1}
+  @media (max-width:760px){
+    #launch.g3{min-height:100svh}
+    #launch.g3 .g-lines{background-size:33.333% 100%,100% 28vw;background-position:0 0,0 7vw}
+    #launch.g3 h2.g-head{font-size:24vw;margin-top:-1vw}
+    #launch.g3 .g-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px;padding:44px 0 96px}
+    #launch.g3 .g-t{padding:0 16px;font-size:11px}
+    #launch.g3 .g-t1{grid-column:1/4}
+    #launch.g3 .g-t2{grid-column:2/4;padding-left:10px}
+    #launch.g3 .g-t3{grid-column:1/4;margin-bottom:-22px}
+    #launch.g3 .g-win{grid-column:1/4;margin:0 16px;aspect-ratio:4/3}
+    #launch.g3 .g-clock,#launch.g3 .g-live{grid-column:1/4;margin-top:-14px}
+    #launch.g3 .g-clock{padding:0 16px}
+    #launch.g3 .g-clock b,#launch.g3 .g-live{font-size:13.5vw}
+    #launch.g3 .g-live{margin-left:16px;margin-right:16px}
+    #launch.g3 .g-clock small{font-size:10px;margin-top:6px}
+    #launch.g3 .g-t4{grid-column:1/4}
+    #launch.g3 .g-sign{height:22px;bottom:22px;right:16px}
+  }
+  @media (prefers-reduced-motion:reduce){#launch.g3 .g-dot{animation:none}}
 </style>
+
 
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -809,7 +851,38 @@
   /* ---------- drop timer on the front page ---------- */
   (function(){
     var box = document.getElementById('droptime'); if (!box || !window.DibsDrop) return;
-    var D = window.DibsDrop, last = '';
+    var D = window.DibsDrop, last = '', sec = document.getElementById('launch'), plain = sec.innerHTML, built = '';
+    function hm(t){ var d = new Date(t + 8 * 3600e3); return D.pad(d.getUTCHours()) + ':' + D.pad(d.getUTCMinutes()); }
+    /* editorial countdown: built once per state, then only the numbers change */
+    function g3(st, drop, link){
+      var key = st.kind;
+      if (built !== key){
+        built = key; last = '';
+        var head = st.kind === 'live' ? 'Live now' : st.kind === 'list' ? 'List only' : 'Next drop';
+        var day = D.dayLabel(st.open).replace(/^(\w{3})\w*/, '$1');
+        var t1 = keep(esc(drop.name)) + (drop.title ? ': ' + esc(drop.title) : '') + (drop.place ? '<br>' + esc(drop.place) : '');
+        var t2 = st.kind === 'live' ? 'Open now, while spots last.<br>A limited number, then it\'s gone'
+               : st.kind === 'list' ? 'Open to the list since 10:51.<br>Everyone else at 11:11'
+               : (D.isList() ? 'You\'re on the list:<br>you get in at 10:51,<br>twenty minutes early' : 'Opens ' + day + ' at 11:11.<br>The list gets in at 10:51,<br>twenty minutes early');
+        var mid = st.kind === 'live'
+          ? '<a class="g-live" href="' + link + '"><span class="g-dot"></span>Call dibs</a>'
+          : '<div class="g-clock" role="timer" aria-live="off"></div>';
+        var t4 = st.kind === 'live' ? '<a href="#join">Join the list</a> for the next one'
+               : '**A limited number of spots<br><a href="' + link + '">See the drop</a> · <a href="#join">Join the list</a>';
+        sec.classList.add('g3');
+        sec.innerHTML = '<div class="g-bg" style="background-image:url(\'' + esc(drop.image) + '\')"></div><div class="g-lines"></div>' +
+          '<div class="g-in"><h2 class="g-head">' + head + '</h2><div class="g-grid">' +
+          '<p class="g-t g-t1">' + t1 + '</p><p class="g-t g-t2">' + t2 + '</p>' +
+          (drop.club ? '<p class="g-t g-t3">' + esc(drop.club) + ', only through Dibs</p>' : '') +
+          '<a class="g-win" href="' + link + '"><img src="' + esc(drop.image) + '" alt="' + esc(drop.title || drop.name) + '"></a>' +
+          mid + '<p class="g-t g-t4">' + t4 + '</p></div></div><img class="g-sign" src="/DIBS_LOGO_WHITE.svg" alt="">';
+      }
+      var c = sec.querySelector('.g-clock'); if (!c) return;
+      var p = D.parts(st.to - D.now());
+      var html = (p.d ? '<div><b>' + D.pad(p.d) + '</b><small>Days</small></div>' : '') +
+        '<div><b>' + D.pad(p.h) + '</b><small>Hours</small></div><div><b>' + D.pad(p.m) + '</b><small>Mins</small></div><div><b>' + D.pad(p.s) + '</b><small>Secs</small></div>';
+      if (html !== last){ c.innerHTML = html; last = html; }
+    }
     function cd(ms){
       var p = D.parts(ms), short = ms < 3600e3;
       return '<div class="countdown" role="timer">' + (short ? '' :
@@ -842,6 +915,8 @@
         '<p class="vw-statement">All claimed</p>' +
         '<p class="vw-note">' + (drop.next ? 'Next drop ' + esc(drop.next) + ' · ' : '') + '<a href="#join">Join the list</a> to get it 20 minutes early</p>';
       if (st.kind === 'countdown' || st.kind === 'list' || st.kind === 'live') html = html + card;
+      if (drop.image && (st.kind === 'countdown' || st.kind === 'list' || st.kind === 'live')) return g3(st, drop, link);
+      if (sec.classList.contains('g3')){ sec.classList.remove('g3'); sec.innerHTML = plain; box = document.getElementById('droptime'); last = ''; }
       if (html !== last){ box.innerHTML = html; last = html; }
     }
     render(); setInterval(render, 1000);

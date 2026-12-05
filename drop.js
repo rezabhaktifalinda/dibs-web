@@ -68,7 +68,8 @@ window.DIBS_LIST_KEY = 'calldibs';
       date: d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()),
       claimUrl: (drop && drop.claimUrl) || '#',
       claimed: preview === 'claimed',
-      next: (drop && drop.next) || 'Thursday 11:11'
+      next: (drop && drop.next) || 'Thursday 11:11',
+      club: drop && drop.club, title: drop && drop.title, image: drop && drop.image, place: drop && drop.place
     };
     shift = dropTime(drop.date) - t11;  // keep the sample exactly where we placed it
     if (preview === 'list') isList = false;
