@@ -887,12 +887,19 @@
     var D = window.DibsDrop, last = '', sec = document.getElementById('launch'), plain = sec.innerHTML, built = '';
     function hm(t){ var d = new Date(t + 8 * 3600e3); return D.pad(d.getUTCHours()) + ':' + D.pad(d.getUTCMinutes()); }
     /* uneven hairline grid: vertical lines sit on the column edges */
-    function lines(){
-      var phone = window.innerWidth <= 760;
-      var v = phone ? [22] : [14, 87], h = phone ? [9, 60] : [12, 52, 94], out = '';
+    function lines(){ return ''; }
+    /* hairlines placed like the Gabriel poster: 3 uneven verticals, horizontals on the headline and photo edges */
+    function placeLines(){
+      var box = sec.querySelector('.g-lines'), win = sec.querySelector('.g-win'), head = sec.querySelector('.g-head');
+      if (!box || !win) return;
+      var phone = window.innerWidth <= 760, top = sec.getBoundingClientRect().top, H = sec.offsetHeight;
+      var w = win.getBoundingClientRect(), hd = head.getBoundingClientRect();
+      var v = phone ? [45] : [14, 45, 87];
+      var h = [hd.bottom - top + (phone ? 10 : 14), w.top - top, w.bottom - top, H - (phone ? 70 : 28)];
+      var out = '';
       v.forEach(function(x){ out += '<i class="v" style="left:' + x + '%"></i>'; });
-      h.forEach(function(y){ out += '<i class="h" style="top:' + y + '%"></i>'; });
-      return out;
+      h.forEach(function(y){ out += '<i class="h" style="top:' + Math.round(y) + 'px"></i>'; });
+      box.innerHTML = out;
     }
     /* phone: shrink the headline until it fits on one line */
     function fit(){
@@ -902,8 +909,8 @@
       var size = parseFloat(getComputedStyle(h).fontSize), room = sec.clientWidth - 24;
       while (h.scrollWidth > room && size > 30){ size -= 2; h.style.fontSize = size + 'px'; }
     }
-    window.addEventListener('resize', function(){ if (sec.classList.contains('g3')) fit(); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (sec.classList.contains('g3')) fit(); });
+    window.addEventListener('resize', function(){ if (sec.classList.contains('g3')){ fit(); placeLines(); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (sec.classList.contains('g3')){ fit(); placeLines(); } });
     /* editorial countdown: built once per state, then only the numbers change */
     function g3(st, drop, link){
       var key = st.kind;
@@ -932,7 +939,7 @@
           (drop.club ? '<p class="g-t g-t3">' + esc(drop.club) + '</p>' : '') +
           '<a class="g-win" href="' + link + '"><img src="' + esc(drop.image) + '" alt="' + esc(drop.title || drop.name) + '"></a>' +
           mid + '<p class="g-t g-t4">' + t4 + '</p></div></div><img class="g-sign" src="/DIBS_LOGO_WHITE.svg" alt="">';
-        fit();
+        fit(); placeLines();
       }
       var c = sec.querySelector('.g-clock'); if (!c) return;
       var p = D.parts(st.to - D.now());
