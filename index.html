@@ -886,7 +886,7 @@
           ? '<a class="g-live" href="' + link + '"><span class="g-dot"></span>Call dibs</a>'
           : '<div class="g-clock" role="timer" aria-live="off"></div>';
         var t4 = done ? '<a href="#join">Join the list</a> to get the next drop<br>20&nbsp;minutes early'
-               : st.kind === 'live' ? '<a href="#join">Join the list</a> for the next one'
+               : st.kind === 'live' ? '**A limited number of spots<br><a href="#join">Join the list</a> for the next one'
                : st.kind === 'list' ? '**A limited number of spots<br><a href="#join">Join the list</a> to get in early next time'
                : '**A limited number of spots<br><a href="' + link + '">See the drop</a> · <a href="#join">Join the list</a>';
         sec.classList.add('g3'); sec.classList.toggle('g-done', done); sec.classList.toggle('g-sold', st.kind === 'claimed');
