@@ -35,7 +35,7 @@
   <h2>Section 1 editor <button id="hide" type="button">Hide</button></h2>
   <div class="body">
     <div class="tabs" id="tabs"><button data-e="tag" class="on">Tagline</button><button data-e="side">Small text</button><button data-e="links">Links</button><button data-e="logo">Logo</button></div>
-    <p class="hint">Drag the selected part on the page to move it. Sliders change only the part you picked.</p>
+    <p class="hint">Drag the selected part on the page to move it. Sliders change only the part you picked. Your edits save by themselves, also after closing the tab.</p>
     <div class="row txt"><label>Size <b id="vs"></b></label><input id="s" type="range" min="40" max="160" step="1"></div>
     <div class="row txt"><label>Weight</label><div class="seg" id="w"><button data-v="300">Thin</button><button data-v="400">Regular</button></div></div>
     <div class="row txt"><label>Line spacing <b id="vl"></b></label><input id="l" type="range" min="70" max="200" step="1"></div>
@@ -43,7 +43,7 @@
     <div class="row only" id="indentRow"><label>Second line indent <b id="vi"></b></label><input id="i" type="range" min="0" max="40" step="1"></div>
     <div class="row only" id="gapRow"><label>Space between links <b id="vg"></b></label><input id="g" type="range" min="0" max="200" step="1"></div>
     <div class="row only" id="logoRow"><label>Logo size <b id="vz"></b></label><input id="z" type="range" min="50" max="200" step="1"></div>
-    <div class="btns"><button class="reset" id="reset" type="button">Reset this part</button><button class="go" id="copy" type="button">Copy my settings</button></div>
+    <div class="btns"><button class="reset" id="reset" type="button">Reset this part</button><button class="go" id="copy" type="button">Copy link for Claude</button></div>
     <p class="ok" id="ok"></p>
   </div>
 </div>
@@ -52,6 +52,18 @@
   var TXT = {tag: '#top .h-state', side: '#top .h-side', links: '#top .h-idx b'};
   function base(){ return {size: 100, weight: '', line: 100, track: 0, x: 0, y: 0, indent: -1, gap: 100, logo: 100}; }
   var st = {tag: base(), side: base(), links: base(), logo: base()}, cur = 'tag';
+  (function load(){
+    var raw = null;
+    try { if (location.hash.length > 3) raw = decodeURIComponent(escape(atob(location.hash.slice(1)))); } catch(e){}
+    if (!raw) try { raw = localStorage.getItem('dibs_hero_edit'); } catch(e){}
+    if (!raw) return;
+    try { var o = JSON.parse(raw); Object.keys(st).forEach(function(k){ if (o[k]) for (var x in o[k]) st[k][x] = o[k][x]; }); } catch(e){}
+  })();
+  function save(){
+    var raw = JSON.stringify(st);
+    try { localStorage.setItem('dibs_hero_edit', raw); } catch(e){}
+    try { history.replaceState(null, '', '#' + btoa(unescape(encodeURIComponent(raw)))); } catch(e){}
+  }
   var f = document.getElementById('f');
   function doc(){ try { return f.contentDocument; } catch(e){ return null; } }
   function css(){
@@ -86,6 +98,7 @@
     var d = doc(); if (!d || !d.head) return;
     var el = d.getElementById('tuner-css'); if (!el){ el = d.createElement('style'); el.id = 'tuner-css'; d.head.appendChild(el); }
     el.textContent = css();
+    save();
   }
   function set(id, v, label, lid){ document.getElementById(id).value = v; document.getElementById(lid).textContent = label; }
   [['s','size'],['l','line'],['k','track'],['i','indent'],['g','gap'],['z','logo']].forEach(function(p){
@@ -124,7 +137,7 @@
       if (parts.length) lines.push('- ' + names[k] + ': ' + parts.join(', '));
     });
     if (lines.length === 1) lines.push('- no changes');
-    var txt = lines.join('\n'), ok = document.getElementById('ok');
+    var txt = location.href + '\n\n' + lines.join('\n'), ok = document.getElementById('ok');
     if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ ok.textContent = 'Copied. Paste it in the chat.'; }, function(){ ok.textContent = txt; }); else ok.textContent = txt;
   });
   apply();
