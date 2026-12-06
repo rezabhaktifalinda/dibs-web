@@ -543,10 +543,13 @@
   /* drop countdown, editorial version (Gabriel reference, 5 Dec): blurred drop photo, hairline grid, cropped headline */
   #launch.g3{display:block;padding:0;min-height:100svh;overflow:hidden;background:#2f3424;color:#F4EFDF;font-family:'Satoshi','Albert Sans',-apple-system,sans-serif}
   #launch.g3 .g-bg{position:absolute;inset:-40px;background-position:center;background-size:cover;filter:blur(16px) saturate(.55) brightness(.52);transform:scale(1.08)}
-  #launch.g3 .g-lines{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(244,239,223,.38) 1px,transparent 1px),linear-gradient(rgba(244,239,223,.38) 1px,transparent 1px);background-size:20% 100%,100% 18vw;background-position:0 0,0 11vw;pointer-events:none}
+  #launch.g3 .g-lines{position:absolute;inset:0;pointer-events:none}
+  #launch.g3 .g-lines i{position:absolute;background:rgba(244,239,223,.38)}
+  #launch.g3 .g-lines .v{top:0;bottom:0;width:1px}
+  #launch.g3 .g-lines .h{left:0;right:0;height:1px}
   #launch.g3 .g-in{position:relative;z-index:1}
   #launch.g3 h2.g-head{margin:-1.6vw -.6vw 0;font-size:13.6vw;line-height:1;font-weight:400;letter-spacing:0;white-space:nowrap;text-transform:uppercase;color:#F4EFDF}
-  #launch.g3 .g-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:clamp(12px,1.2vw,20px);padding:clamp(30px,3vw,50px) 0 clamp(70px,6vw,100px)}
+  #launch.g3 .g-grid{display:grid;grid-template-columns:14fr 19fr 27fr 27fr 13fr;row-gap:clamp(12px,1.2vw,20px);padding:clamp(30px,3vw,50px) 0 clamp(70px,6vw,100px)}
   #launch.g3 .g-t{margin:0;padding:0 1.2vw;font-size:clamp(11px,.95vw,14px);line-height:1.4;letter-spacing:.06em;font-weight:400;text-transform:uppercase;color:#F4EFDF}
   #launch.g3 .g-t1{grid-column:1/3}
   #launch.g3 .g-t2{grid-column:2/4}
@@ -566,7 +569,7 @@
     #launch.g3{min-height:100svh}
     #launch.g3 .g-lines{background-size:33.333% 100%,100% 28vw;background-position:0 0,0 7vw}
     #launch.g3 h2.g-head{font-size:16.4vw;margin:64px 0 0 12px;letter-spacing:-.01em;display:inline-block;max-width:none}
-    #launch.g3 .g-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px;padding:44px 0 96px}
+    #launch.g3 .g-grid{grid-template-columns:22fr 46fr 32fr;row-gap:34px;padding:44px 0 96px}
     #launch.g3 .g-t{padding:0 16px;font-size:11px}
     #launch.g3 .g-t1{grid-column:1/4}
     #launch.g3 .g-t2{grid-column:2/4;padding-left:10px}
@@ -586,6 +589,71 @@
   #launch.g3.g-done .g-t4{grid-column:2/5;text-align:left}
   @media (max-width:760px){#launch.g3.g-done .g-t4{grid-column:1/4}}
   @media (prefers-reduced-motion:reduce){#launch.g3 .g-dot{animation:none}}
+
+  /* hero with a job (6 Dec): staggered tagline + the two actions (guests: join the list; places: partner). Sections live in the menu and below */
+  #top .hero-btns{display:none!important}
+  #top .scrim{background:linear-gradient(180deg,rgba(35,38,18,.38) 0%,rgba(35,38,18,.22) 42%,rgba(20,22,10,.82) 100%),radial-gradient(ellipse 45% 30% at 88% 92%,rgba(15,17,8,.75),transparent 70%)}
+  #top .h-top{position:absolute;left:4vw;right:4vw;top:22vh;z-index:2}
+  #top .h-state{color:#FAF7EF;margin:0;text-transform:uppercase;font-weight:400;font-size:calc(clamp(34px,5.6vw,96px)*1.27);line-height:.95;letter-spacing:-.01em;z-index:2;text-shadow:0 2px 30px rgba(20,22,10,.35)}
+  #top .h-state span{display:block}
+  #top .h-state span+span{padding-left:18vw}
+  #top .h-side{margin:calc(clamp(16px,1.6vw,26px) - 13px) 0 0 calc(18vw + 11px);max-width:380px;color:#FAF7EF;font-size:13px;letter-spacing:.1em;line-height:1.36;text-transform:uppercase;text-shadow:0 1px 14px rgba(20,22,10,.85),0 0 2px rgba(20,22,10,.6)}
+  #top .h-idx{position:absolute;left:calc(4vw + 11px);right:4vw;bottom:9vh;display:flex;flex-wrap:wrap;column-gap:clamp(36px,3.6vw,64px);row-gap:14px;align-items:baseline;z-index:2}
+  #top .h-idx a{display:flex;align-items:baseline;gap:10px;color:#FAF7EF;text-decoration:none;text-transform:uppercase;text-shadow:0 2px 22px rgba(10,11,5,.95),0 0 6px rgba(10,11,5,.7)}
+  #top .h-idx small{font-size:13px;letter-spacing:.14em;opacity:.9}
+  #top .h-idx b{font-weight:400;font-size:calc(clamp(20px,2.1vw,34px)*1.16);letter-spacing:.045em;line-height:1;white-space:nowrap}
+  #top .h-idx b{border-bottom:1px solid rgba(250,247,239,.85);padding-bottom:5px}
+  #top .h-idx a:hover b{border-bottom-color:#FAF7EF;border-bottom-width:2px;padding-bottom:4px}
+  .wall-sec .w-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4vw;margin-top:clamp(28px,3vw,44px);padding-top:16px;border-top:1px solid rgba(250,247,239,.25);text-transform:uppercase;font-size:clamp(11px,.9vw,13px);letter-spacing:.08em;line-height:1.55;color:rgba(250,247,239,.75);max-width:1100px}
+  .wall-sec .w-steps div{display:flex;gap:12px}
+  .wall-sec .w-steps b{font-weight:400;color:#9a9d3a;letter-spacing:.06em;flex:none}
+  .wall-sec .w-how{display:inline-block;margin-top:clamp(18px,2vw,28px);color:#FAF7EF;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid #FAF7EF;padding-bottom:4px;text-decoration:none}
+  #launch .clock-sub{text-transform:uppercase;letter-spacing:.1em;font-size:clamp(12px,1.1vw,15px);opacity:.75;margin-top:8px}
+  .m-br{display:none}
+  @media (max-width:760px){
+    #top .h-top{top:15vh;left:5vw;right:5vw}
+    #top .h-state{font-size:13.5vw;line-height:.92;letter-spacing:-.015em}
+    #top .h-state span+span{padding-left:14vw;margin-top:.06em}
+    .m-br{display:inline}
+    #top .h-side{margin-left:14vw;font-size:12px;max-width:72vw;margin-top:18px}
+    #top .h-idx{left:5vw;right:5vw;bottom:4vh;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:14px;border-top:1px solid rgba(250,247,239,.35);padding-top:14px}
+    #top .h-idx a{flex-direction:column;gap:2px}
+    #top .h-idx small{font-size:11px}
+    #top .h-idx b{font-size:4.6vw;letter-spacing:.03em}
+    #top .scrim{background:linear-gradient(180deg,rgba(35,38,18,.4) 0%,rgba(35,38,18,.25) 40%,rgba(15,17,8,.9) 100%)}
+    .wall-sec .wall{font-size:12.6vw!important;line-height:1.02}
+    .wall-sec .w-steps{grid-template-columns:1fr;gap:10px;margin-top:24px}
+  }
+
+  /* front page drops row (5 Dec): replaces the old "On Dibs" coming-soon list */
+  .drops-sec{background:var(--bg);padding:clamp(70px,8vw,120px) 4vw}
+  .ds-top{display:flex;justify-content:space-between;text-transform:uppercase;font-size:clamp(22px,2.6vw,40px);letter-spacing:-.005em;color:var(--heading);border-bottom:1px solid var(--heading);padding-bottom:16px;margin-bottom:clamp(18px,2vw,28px)}
+  .ds-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+  .ds-tile{position:relative;display:block;overflow:hidden;color:#FAF7EF;text-decoration:none;background:#232612;aspect-ratio:4/5}
+  .ds-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+  .ds-tile:hover img{transform:scale(1.02)}
+  .ds-ov{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:14px;padding:60px 16px 14px;background:linear-gradient(transparent,rgba(20,22,10,.65));font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.55}
+  .ds-ov span:last-child{text-align:right}
+  .ds-ov .gone{color:#FC4C2C;text-shadow:0 1px 8px rgba(20,22,10,.6)}
+  .ds-ov .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FAF7EF;margin-right:7px;vertical-align:1px}
+  .ds-next{background:var(--olive)}
+  .ds-next-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-transform:uppercase;text-align:center;padding:20px}
+  .ds-next-in small{font-size:12px;letter-spacing:.16em;opacity:.85}
+  .ds-next-in b{font-weight:300;font-size:clamp(24px,2.4vw,38px);line-height:1.05}
+  .ds-btn{border:1px solid #FAF7EF;padding:11px 18px;font-size:12px;letter-spacing:.16em}
+  .ds-all{display:inline-block;width:auto;max-width:max-content;margin-top:clamp(18px,2vw,28px);text-transform:uppercase;font-size:13px;letter-spacing:.14em;color:var(--heading);border-bottom:1px solid var(--heading);padding-bottom:4px;text-decoration:none}
+  @media (max-width:760px){
+    .drops-sec{padding:56px 5vw}
+    .ds-grid{grid-template-columns:1fr 1fr}
+    .ds-tile:first-child{grid-column:1/3}
+    .ds-ov{font-size:10px;padding:40px 10px 10px;letter-spacing:.1em;flex-direction:column;gap:4px}
+    .ds-ov span:last-child{text-align:left}
+    .ds-ov span br{display:none}
+    .ds-tile:first-child .ds-ov{font-size:12px;padding:60px 14px 14px;flex-direction:row}
+    .ds-tile:first-child .ds-ov span:last-child{text-align:right}
+    .ds-tile:first-child .ds-ov span br{display:inline}
+    .ds-next-in b{font-size:6vw}
+  }
 </style>
 
 
@@ -709,7 +777,9 @@
         <!-- supply a cream/white version of the mark at /logo.svg -->
         <img src="/logo.svg" alt="Dibs">
       </div>
-      <div class="hero-btns"><a class="btn" href="#join">Join the list</a><a class="btn line" href="/partner">Partner with us</a></div>
+      <div class="h-top"><h1 class="h-state"><span>Only <br class="m-br">the ones</span><span>worth <br class="m-br">calling</span></h1>
+      <p class="h-side">Places we'd send our friends to<br>Picked by people who live here</p></div>
+      <nav class="h-idx" aria-label="Start here"><a href="#join"><small>First</small><b>Join the list</b></a><a href="/partner"><small>Venues</small><b>Partner with us</b></a></nav>
     </div>
   </section>
 
@@ -717,7 +787,8 @@
     <div class="inner launch-c">
       <p class="eyebrow">Drops</p>
       <div class="clock">11:11</div>
-      <p class="clock-label">Tue. Thu. Fri. · List members get in at 10:51</p>
+      <p class="clock-label">Every Tue. Thu. Fri. at 11:11, something drops</p>
+      <p class="clock-sub">A place to book, a walk, or a story · List members get in at 10:51</p>
       <div class="vw-block" id="droptime" aria-live="polite">
         <p class="vw-statement">First drops coming soon</p>
         <p class="vw-note">Join the list to get them first</p>
@@ -725,41 +796,46 @@
     </div>
   </section>
 
-<section id="what" class="mock-sec">
-    <div class="mock-two">
-      <div class="mock-photo"><img src="/HOTEL.webp" alt="" loading="lazy"></div>
-      <div class="mock-copy">
-        <p class="mock-drops">Every Tue.&nbsp;Thu.&nbsp;Fri.</p>
-        <h2 class="mock-big">We drop a limited number of Dibs</h2>
-        <p class="mock-lead">Reserved spots at places in Bali worth your time, from the restaurant you keep meaning to try to the pop-up everyone is talking about.</p>
-        <div class="mock-how"><p class="mock-how-label">How it works</p><ol class="mock-steps">
-          <li><span class="mock-n">01</span><span>We tell you what drops, and when.</span></li>
-          <li><span class="mock-n">02</span><span>At drop time, Dibs go live in limited numbers. Pay by card, Apple Pay, bank transfer or QRIS.</span></li>
-          <li><span class="mock-n">03</span><span>Get a voucher with a QR code, then book directly with the place. Valid for 6&nbsp;months unless the drop says otherwise.</span></li>
-        </ol></div>
-      </div>
+<script src="/drop.js"></script>
+<script>
+  /* drop day (6 Dec): on the day a drop opens, the countdown is the first screen; the hero moves under it */
+  (function(){
+    var D = window.DibsDrop; if (!D) return;
+    var drop = D.drop(), st = D.state(); if (!drop || st.kind === 'none' || st.kind === 'closed') return;
+    var t = new Date(D.now() + 8 * 3600e3);
+    var today = t.getUTCFullYear() + '-' + D.pad(t.getUTCMonth() + 1) + '-' + D.pad(t.getUTCDate());
+    if (today !== drop.date) return;
+    var top = document.getElementById('top'), launch = document.getElementById('launch');
+    top.parentNode.insertBefore(launch, top);
+    launch.classList.add('is-first');
+  })();
+</script>
+
+<section class="drops-sec" id="drops">
+    <div class="ds-top"><span>Go to drops</span><span>Bali</span></div>
+    <div class="ds-grid">
+      <a class="ds-tile" id="fp-sq01" href="/drops/sidequest-01"><img src="/sidequest-01/tile.webp" alt="Rice terraces in Ubud, from above" width="1080" height="1350" loading="lazy">
+        <div class="ds-ov"><span>Sidequest 01<br>Ubud · Sun 13 Dec</span><span id="fp-sq01s">Opens 6 Dec · 11:11</span></div></a>
+      <a class="ds-tile" href="/walk-to-table-vol-1"><img src="/walk-to-table-vol-1-tile.webp" alt="A flower in a bottle on the grass, from Walk To Table Vol 1" width="1080" height="1350" loading="lazy">
+        <div class="ds-ov"><span>Walk To Table Vol 1<br>Seseh · Sun 22 Nov</span><span class="gone">All claimed</span></div></a>
+      <a class="ds-tile ds-next" href="#join"><div class="ds-next-in"><small>Next drop</small><b>The list hears first</b><span class="ds-btn">Join the list</span></div></a>
     </div>
+    <a class="ds-all" href="/drops">See all drops &rarr;</a>
   </section>
+
+
 
 <section class="wall-sec">
     <div class="inner">
       <p class="eyebrow">We drop access to</p>
       <p class="wall"><span>Dinners <i>/</i></span> <span>bars <i>/</i></span> <span>stays <i>/</i></span> <span>wellness <i>/</i></span> <span>art openings <i>/</i></span> <span>supper clubs <i>/</i></span> <span>pop-ups</span></p>
       <p class="wall-note">When they're gone, they're gone.</p>
+      <div class="w-steps"><div><b>01</b>Every Tue. Thu. Fri. at 11:11, something drops. The list hears first, at 10:51</div><div><b>02</b>Call dibs while a limited number lasts. Pay by card, bank transfer or QRIS</div><div><b>03</b>Get a voucher, then book directly with the place. Valid for 6&nbsp;months</div></div>
+      <a class="w-how" href="/drops">How drops work &rarr;</a>
     </div>
   </section>
 
-<section class="idx-sec">
-    <div class="inner">
-      <p class="eyebrow">On Dibs</p>
-      <ol class="idx">
-        <li><span class="n">01 /</span><span><span class="cat">Feature</span></span><span class="when">Coming soon</span></li>
-        <li><span class="n">02 /</span><span><span class="cat">Dibs</span> — First drops</span><span class="when">Soon</span></li>
-        <li><span class="n">03 /</span><span><span class="cat">Side Quest</span></span><span class="when">Coming soon</span></li>
-        <li><span class="n">04 /</span><span><span class="cat">The Short List</span></span><span class="when">Coming soon</span></li>
-      </ol>
-    </div>
-  </section>
+
 
 <section id="tip" class="tip">
     <div class="inner">
@@ -851,13 +927,28 @@
 
 </div>
 
-<script src="/drop.js"></script>
 <script>
   /* ---------- drop timer on the front page ---------- */
   (function(){
     var box = document.getElementById('droptime'); if (!box || !window.DibsDrop) return;
     var D = window.DibsDrop, last = '', sec = document.getElementById('launch'), plain = sec.innerHTML, built = '';
     function hm(t){ var d = new Date(t + 8 * 3600e3); return D.pad(d.getUTCHours()) + ':' + D.pad(d.getUTCMinutes()); }
+    /* uneven hairline grid: vertical lines sit on the column edges */
+    function lines(){ return ''; }
+    /* hairlines placed like the Gabriel poster: 3 uneven verticals, horizontals on the headline and photo edges */
+    function placeLines(){
+      var box = sec.querySelector('.g-lines'), win = sec.querySelector('.g-win'), head = sec.querySelector('.g-head');
+      if (!box || !win) return;
+      var phone = window.innerWidth <= 760, top = sec.getBoundingClientRect().top, H = sec.offsetHeight;
+      var w = win.getBoundingClientRect(), hd = head.getBoundingClientRect();
+      /* lines cross behind the photo instead of framing it */
+      var v = phone ? [38] : [9, 41, 93];
+      var h = [hd.bottom - top + (phone ? 10 : 14), w.top - top - (phone ? 34 : 58), w.top - top + w.height * 0.64, H - (phone ? 70 : 28)];
+      var out = '';
+      v.forEach(function(x){ out += '<i class="v" style="left:' + x + '%"></i>'; });
+      h.forEach(function(y){ out += '<i class="h" style="top:' + Math.round(y) + 'px"></i>'; });
+      box.innerHTML = out;
+    }
     /* phone: shrink the headline until it fits on one line */
     function fit(){
       var h = sec.querySelector('.g-head'); if (!h) return;
@@ -866,8 +957,8 @@
       var size = parseFloat(getComputedStyle(h).fontSize), room = sec.clientWidth - 24;
       while (h.scrollWidth > room && size > 30){ size -= 2; h.style.fontSize = size + 'px'; }
     }
-    window.addEventListener('resize', function(){ if (sec.classList.contains('g3')) fit(); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (sec.classList.contains('g3')) fit(); });
+    window.addEventListener('resize', function(){ if (sec.classList.contains('g3')){ fit(); placeLines(); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (sec.classList.contains('g3')){ fit(); placeLines(); } });
     /* editorial countdown: built once per state, then only the numbers change */
     function g3(st, drop, link){
       var key = st.kind;
@@ -890,13 +981,13 @@
                : st.kind === 'list' ? '**A limited number of spots<br><a href="#join">Join the list</a> to get in early next time'
                : '**A limited number of spots<br><a href="' + link + '">See the drop</a> · <a href="#join">Join the list</a>';
         sec.classList.add('g3'); sec.classList.toggle('g-done', done); sec.classList.toggle('g-sold', st.kind === 'claimed');
-        sec.innerHTML = '<div class="g-bg" style="background-image:url(\'' + esc(drop.image) + '\')"></div><div class="g-lines"></div>' +
+        sec.innerHTML = '<div class="g-bg" style="background-image:url(\'' + esc(drop.image) + '\')"></div><div class="g-lines" aria-hidden="true">' + lines() + '</div>' +
           '<div class="g-in"><h2 class="g-head">' + head + '</h2><div class="g-grid">' +
           '<p class="g-t g-t1">' + t1 + '</p><p class="g-t g-t2">' + t2 + '</p>' +
           (drop.club ? '<p class="g-t g-t3">' + esc(drop.club) + '</p>' : '') +
           '<a class="g-win" href="' + link + '"><img src="' + esc(drop.image) + '" alt="' + esc(drop.title || drop.name) + '"></a>' +
           mid + '<p class="g-t g-t4">' + t4 + '</p></div></div><img class="g-sign" src="/DIBS_LOGO_WHITE.svg" alt="">';
-        fit();
+        fit(); placeLines();
       }
       var c = sec.querySelector('.g-clock'); if (!c) return;
       var p = D.parts(st.to - D.now());
@@ -1251,6 +1342,16 @@
     e.preventDefault(); try{history.replaceState(null,'','#join');}catch(x){}
     go(t);
   });
+})();
+</script>
+<script>
+/* front page Sidequest 01 tile: keep the list key, show the drop's state */
+(function(){
+  var q = new URLSearchParams(location.search).get('k'), a = document.getElementById('fp-sq01'), s = document.getElementById('fp-sq01s'); if (!a) return;
+  if (q) a.href += '?k=' + encodeURIComponent(q);
+  var OPENS = Date.UTC(2026,11,6,3,11), CLOSES = Date.UTC(2026,11,10,15,59,59);
+  function upd(){ var t = Date.now(); s.innerHTML = t < OPENS ? 'Opens 6 Dec · 11:11' : t <= CLOSES ? '<i class="live"></i>Live till 10 Dec' : 'Closed'; }
+  upd(); setInterval(upd, 30000);
 })();
 </script>
 </body>
