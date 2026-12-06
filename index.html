@@ -811,7 +811,7 @@
     var top = document.getElementById('top'), launch = document.getElementById('launch'), logo = top.querySelector('.logo');
     top.parentNode.insertBefore(launch, top);
     launch.classList.add('is-first');
-    if (logo){ var wrap = launch.parentNode; if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative'; logo.classList.add('first-logo'); wrap.insertBefore(logo, launch); }
+    if (logo){ var wrap = launch.parentNode; if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative'; var c = logo.cloneNode(true); c.classList.remove('logo'); c.classList.add('first-logo'); wrap.insertBefore(c, launch); }
   })();
 </script>
 
