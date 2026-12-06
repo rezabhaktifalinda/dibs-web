@@ -589,18 +589,18 @@
   @media (max-width:760px){#launch.g3.g-done .g-t4{grid-column:1/4}}
   @media (prefers-reduced-motion:reduce){#launch.g3 .g-dot{animation:none}}
 
-  /* hero with a job (5 Dec): staggered tagline + index into the site; references Merigrove, Phamilia */
+  /* hero with a job (6 Dec): staggered tagline + the two actions (guests: join the list; places: partner). Sections live in the menu and below */
   #top .hero-btns{display:none!important}
   #top .scrim{background:linear-gradient(180deg,rgba(35,38,18,.38) 0%,rgba(35,38,18,.22) 42%,rgba(20,22,10,.82) 100%),radial-gradient(ellipse 45% 30% at 88% 92%,rgba(15,17,8,.75),transparent 70%)}
   #top .h-top{position:absolute;left:4vw;right:4vw;top:22vh;z-index:2}
-  #top .h-state{color:#FAF7EF;margin:0;text-transform:uppercase;font-weight:400;font-size:clamp(34px,5.6vw,96px);line-height:.95;letter-spacing:-.01em;z-index:2;text-shadow:0 2px 30px rgba(20,22,10,.35)}
+  #top .h-state{color:#FAF7EF;margin:0;text-transform:uppercase;font-weight:400;font-size:calc(clamp(34px,5.6vw,96px)*1.27);line-height:.95;letter-spacing:-.01em;z-index:2;text-shadow:0 2px 30px rgba(20,22,10,.35)}
   #top .h-state span{display:block}
   #top .h-state span+span{padding-left:18vw}
-  #top .h-side{margin:clamp(16px,1.6vw,26px) 0 0 18vw;max-width:380px;color:#FAF7EF;font-size:15px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;text-shadow:0 1px 14px rgba(20,22,10,.85),0 0 2px rgba(20,22,10,.6)}
-  #top .h-idx{position:absolute;left:4vw;right:4vw;bottom:5vh;display:flex;flex-wrap:wrap;column-gap:3.4vw;row-gap:10px;align-items:baseline;z-index:2}
-  #top .h-idx a{display:flex;align-items:baseline;gap:10px;color:#FAF7EF;text-decoration:none;text-transform:uppercase;text-shadow:0 1px 18px rgba(15,17,8,.9),0 0 3px rgba(15,17,8,.6)}
-  #top .h-idx small{font-size:12px;letter-spacing:.12em;opacity:.8}
-  #top .h-idx b{font-weight:400;font-size:clamp(20px,2.1vw,34px);letter-spacing:-.005em;line-height:1}
+  #top .h-side{margin:calc(clamp(16px,1.6vw,26px) - 13px) 0 0 calc(18vw + 11px);max-width:380px;color:#FAF7EF;font-size:13px;letter-spacing:.1em;line-height:1.36;text-transform:uppercase;text-shadow:0 1px 14px rgba(20,22,10,.85),0 0 2px rgba(20,22,10,.6)}
+  #top .h-idx{position:absolute;left:calc(4vw + 11px);right:4vw;bottom:9vh;display:flex;flex-wrap:wrap;column-gap:clamp(36px,3.6vw,64px);row-gap:14px;align-items:baseline;z-index:2}
+  #top .h-idx a{display:flex;align-items:baseline;gap:10px;color:#FAF7EF;text-decoration:none;text-transform:uppercase;text-shadow:0 2px 22px rgba(10,11,5,.95),0 0 6px rgba(10,11,5,.7)}
+  #top .h-idx small{font-size:13px;letter-spacing:.14em;opacity:.9}
+  #top .h-idx b{font-weight:400;font-size:calc(clamp(20px,2.1vw,34px)*1.16);letter-spacing:.045em;line-height:1;white-space:nowrap}
   #top .h-idx a:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
   .wall-sec .w-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4vw;margin-top:clamp(28px,3vw,44px);padding-top:16px;border-top:1px solid rgba(250,247,239,.25);text-transform:uppercase;font-size:clamp(11px,.9vw,13px);letter-spacing:.08em;line-height:1.55;color:rgba(250,247,239,.75);max-width:1100px}
   .wall-sec .w-steps div{display:flex;gap:12px}
@@ -616,9 +616,8 @@
     #top .h-side{margin-left:14vw;font-size:12px;max-width:72vw;margin-top:18px}
     #top .h-idx{left:5vw;right:5vw;bottom:4vh;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:14px;border-top:1px solid rgba(250,247,239,.35);padding-top:14px}
     #top .h-idx a{flex-direction:column;gap:2px}
-    #top .h-idx small{font-size:10px}
-    #top .h-idx b{font-size:5.4vw;white-space:nowrap}
-    #top .h-idx a:last-child{grid-column:1/3}
+    #top .h-idx small{font-size:11px}
+    #top .h-idx b{font-size:4.6vw;letter-spacing:.03em}
     #top .scrim{background:linear-gradient(180deg,rgba(35,38,18,.4) 0%,rgba(35,38,18,.25) 40%,rgba(15,17,8,.9) 100%)}
     .wall-sec .wall{font-size:12.6vw!important;line-height:1.02}
     .wall-sec .w-steps{grid-template-columns:1fr;gap:10px;margin-top:24px}
@@ -777,8 +776,8 @@
         <img src="/logo.svg" alt="Dibs">
       </div>
       <div class="h-top"><h1 class="h-state"><span>Only <br class="m-br">the ones</span><span>worth <br class="m-br">calling</span></h1>
-      <p class="h-side">Places we'd send our friends to.<br>Picked by people who live here</p></div>
-      <nav class="h-idx" aria-label="Sections"><a href="/drops"><small>Book &rarr;</small><b>Drops</b></a><a href="/features"><small>Read &rarr;</small><b>Features</b></a><a href="/the-short-list"><small>New &rarr;</small><b>The Short List</b></a><a href="#join"><small>First &rarr;</small><b>Join the list</b></a><a href="/partner"><small>Venues &rarr;</small><b>Partner with us</b></a></nav>
+      <p class="h-side">Places we'd send our friends to<br>Picked by people who live here</p></div>
+      <nav class="h-idx" aria-label="Start here"><a href="#join"><small>First</small><b>Join the list</b></a><a href="/partner"><small>Venues</small><b>Partner with us</b></a></nav>
     </div>
   </section>
 
