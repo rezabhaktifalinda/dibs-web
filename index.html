@@ -678,6 +678,10 @@
   /* hero v3: logo top-left level with the menu icon, two equal buttons centred at the bottom */
   #top .logo{position:absolute!important;left:clamp(16px,2.2vw,28px);top:calc(clamp(16px,2.2vw,28px) + 8px);width:auto!important;max-width:none!important;margin:0!important;z-index:2}
   #top .logo img{height:36px!important;width:auto}
+  .first-logo{position:absolute;left:clamp(16px,2.2vw,28px);top:calc(clamp(16px,2.2vw,28px) + 8px);z-index:6}
+  .first-logo img{height:36px;width:auto;display:block}
+  #launch.g3.is-first{padding-top:clamp(72px,6vw,96px)}
+  @media (max-width:760px){#launch.g3.is-first{padding-top:28px}}
   #top .hero-btns{display:flex!important;flex-direction:row!important;justify-content:center;align-items:stretch;gap:12px!important;max-width:none!important;width:100%}
   #top .hero-btns .btn{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:360px;margin-top:0!important;padding-left:20px!important;padding-right:20px!important;text-align:center}
   /* hero v4 test: buttons dead centre of the hero, both ways */
@@ -793,6 +797,22 @@
       </div>
     </div>
   </section>
+
+<script src="/drop.js"></script>
+<script>
+  /* drop day (6 Dec): on the day a drop opens, the countdown is the first screen; the hero moves under it */
+  (function(){
+    var D = window.DibsDrop; if (!D) return;
+    var drop = D.drop(), st = D.state(); if (!drop || st.kind === 'none' || st.kind === 'closed') return;
+    var t = new Date(D.now() + 8 * 3600e3);
+    var today = t.getUTCFullYear() + '-' + D.pad(t.getUTCMonth() + 1) + '-' + D.pad(t.getUTCDate());
+    if (today !== drop.date) return;
+    var top = document.getElementById('top'), launch = document.getElementById('launch'), logo = top.querySelector('.logo');
+    top.parentNode.insertBefore(launch, top);
+    launch.classList.add('is-first');
+    if (logo){ var wrap = launch.parentNode; if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative'; logo.classList.add('first-logo'); wrap.insertBefore(logo, launch); }
+  })();
+</script>
 
 <section class="drops-sec" id="drops">
     <div class="ds-top"><span>Go to drops</span><span>Bali</span></div>
@@ -910,7 +930,6 @@
 
 </div>
 
-<script src="/drop.js"></script>
 <script>
   /* ---------- drop timer on the front page ---------- */
   (function(){
