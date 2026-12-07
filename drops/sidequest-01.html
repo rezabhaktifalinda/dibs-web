@@ -191,6 +191,9 @@
   .cls.on .nm{font-weight:400}
   .cls .lf{display:block;margin-top:3px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#737700;text-align:right}
   .cls.full .lf{color:#A0341C}
+  .cls.full{opacity:1;cursor:not-allowed}
+  .cls.full input,.cls.full .tm,.cls.full .nm{opacity:.38}
+  .cls.full .pz{color:rgba(35,38,18,.38)}
   .friend{margin-top:22px}
   .tot{border:1px solid #232612}
   .tot div{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:14px;border-bottom:1px solid rgba(35,38,18,.15);font-variant-numeric:tabular-nums}
@@ -311,7 +314,7 @@ a.n. <b id="hold"></b>
 </div>
 
 <div class="more">
-<details><summary>The classes</summary><p>07.00–08.30 Morning Flow Yoga, with Miming &amp; Mang Edi. Mat provided.<br>08.00–09.00 Floating Sound Healing, by Blissfull Wellness. Floating mat provided.<br>09.00–10.00 Mat Pilates, by Lumera Studio.<br>09.00–10.30 Ashtanga Yoga, with Iyan Barlyanta.<br>10.30–13.00 Beauty &amp; Flowers, with Make Over and a flower arrangement session.<br>14.00–15.30 Bento Cake Decorating, with Pendet Pastry. Apron and tools provided.</p></details>
+<details><summary>The classes</summary><p>07.00–08.30 Morning Flow Yoga, with Miming &amp; Mang Edi. Mat provided.<br>08.00–09.00 Floating Sound Healing, by Blissfull Wellness. Floating mat provided.<br>09.00–10.00 Mat Pilates, by Lumera Studio.<br>09.00–10.30 Ashtanga Yoga, with Iyan Barlyanta. Sold out.<br>10.30–13.00 Beauty &amp; Flowers, with Make Over and a flower arrangement session.<br>14.00–15.30 Bento Cake Decorating, with Pendet Pastry. Apron and tools provided.</p></details>
 <details><summary>Good to know</summary><p>Each bundle is for 1 person. Book up to 2 bundles, so bring a friend.<br>This drop is for Mosey Club members. Joining is free.<br>Open till Thu 10 Dec, while spots last.</p></details>
 <details><summary>How Dibs works</summary><p>We drop a limited number of Dibs on places and experiences in Bali worth your time. Call dibs before they're gone. <a href="/#join">Join the list</a>.</p></details>
 </div>
@@ -362,6 +365,8 @@ var BANK_HOLDER  = 'REZA BHAKTI FALINDA';
     {id:'bento-cake',    t:'14.00–15.30', s:840, e:930, n:'Bento Cake Decorating',  by:'Pendet Pastry',       p:165000}
   ];
   var OFF = [0, 10000, 30000, 50000];
+  // Classes sold out (on or off the site). They show "Sold out" and can't be ticked.
+  var SOLD_OUT = ['ashtanga'];
   var $ = function(id){ return document.getElementById(id); };
   var form = $('bk');
 
@@ -410,16 +415,20 @@ var BANK_HOLDER  = 'REZA BHAKTI FALINDA';
     $('upt').textContent = f ? '✓ ' + f.name : 'Upload proof of transfer';
   });
   var LEFT = {};
+  function markSold(){ SOLD_OUT.forEach(function(id){ LEFT[id] = 0; }); }
+  function paintLeft(){
+    form.querySelectorAll('[data-left]').forEach(function(el){
+      var n = LEFT[el.getAttribute('data-left')];
+      el.textContent = n === undefined ? '' : n === 0 ? 'Sold out' : n <= 5 ? n + ' left' : '';
+    });
+  }
+  markSold(); paintLeft();
   function loadLeft(){
     fetch(SUPABASE_URL + '/rest/v1/rpc/sidequest_spots_left', {method:'POST', headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'}, body:'{}'})
       .then(function(r){ return r.ok ? r.json() : []; })
       .then(function(rows){
         rows.forEach(function(r){ LEFT[r.id] = r.spots_left; });
-        form.querySelectorAll('[data-left]').forEach(function(el){
-          var n = LEFT[el.getAttribute('data-left')];
-          el.textContent = n === undefined ? '' : n === 0 ? 'Full' : n <= 5 ? n + ' left' : '';
-        });
-        update();
+        markSold(); paintLeft(); update();
       }).catch(function(){});
   }
   update(); loadLeft();
