@@ -26,7 +26,7 @@ window.DIBS_DROP = {
   title: 'A slow Sunday in Ubud',
   image: '/sidequest-01/tile.webp',
   place: 'Kula Mani · Sun 13 Dec',
-  closes: '2026-12-10T23:59:59+08:00',   // optional: after this the drop shows as closed
+  closes: '2026-12-12T23:59:59+08:00',   // optional: after this the drop shows as closed
   claimed: false
 };
 window.DIBS_LIST_KEY = 'calldibs';

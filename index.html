@@ -1349,8 +1349,8 @@
 (function(){
   var q = new URLSearchParams(location.search).get('k'), a = document.getElementById('fp-sq01'), s = document.getElementById('fp-sq01s'); if (!a) return;
   if (q) a.href += '?k=' + encodeURIComponent(q);
-  var OPENS = Date.UTC(2026,11,6,3,11), CLOSES = Date.UTC(2026,11,10,15,59,59);
-  function upd(){ var t = Date.now(); s.innerHTML = t < OPENS ? 'Opens 6 Dec · 11:11' : t <= CLOSES ? '<i class="live"></i>Live till 10 Dec' : 'Closed'; }
+  var OPENS = Date.UTC(2026,11,6,3,11), CLOSES = Date.UTC(2026,11,12,15,59,59);
+  function upd(){ var t = Date.now(); s.innerHTML = t < OPENS ? 'Opens 6 Dec · 11:11' : t <= CLOSES ? '<i class="live"></i>Live till 12 Dec' : 'Closed'; }
   upd(); setInterval(upd, 30000);
 })();
 </script>
