@@ -752,7 +752,7 @@
   <div class="pop-photo"><img src="/HOTEL.webp" alt=""><img class="pop-logo" src="/logo.svg" alt="Dibs"></div>
   <div class="pop-body">
     <button class="pop-x" type="button" aria-label="Close">&times;</button>
-    <p class="pop-eye">First drops coming soon</p>
+    <p class="pop-eye">New drops at 11:11</p>
     <p class="pop-t" id="popt">Be first in line</p>
     <p class="pop-d">List members hear first, and get every drop 20&nbsp;minutes before everyone else.</p>
     <form class="pop-form" id="popform" novalidate>
@@ -790,8 +790,8 @@
       <p class="clock-label">Every Tue. Thu. Fri. at 11:11, something drops</p>
       <p class="clock-sub">A place to book, a walk, or a story · List members get in at 10:51</p>
       <div class="vw-block" id="droptime" aria-live="polite">
-        <p class="vw-statement">First drops coming soon</p>
-        <p class="vw-note">Join the list to get them first</p>
+        <p class="vw-statement">The next drop goes to the list first</p>
+        <p class="vw-note"><a href="#join">Join the list</a> and get in 20 minutes early</p>
       </div>
     </div>
   </section>
@@ -814,8 +814,8 @@
 <section class="drops-sec" id="drops">
     <div class="ds-top"><span>Go to drops</span><span>Bali</span></div>
     <div class="ds-grid">
-      <a class="ds-tile" id="fp-sq01" href="/drops/sidequest-01"><img src="/sidequest-01/tile.webp" alt="Rice terraces in Ubud, from above" width="1080" height="1350" loading="lazy">
-        <div class="ds-ov"><span>Sidequest 01<br>Ubud · Sun 13 Dec</span><span id="fp-sq01s">Opens 6 Dec · 11:11</span></div></a>
+      <a class="ds-tile" href="/drops/sidequest-01"><img src="/sidequest-01/tile.webp" alt="Rice terraces in Ubud, from above" width="1080" height="1350" loading="lazy">
+        <div class="ds-ov"><span>Sidequest 01<br>Ubud · Sun 13 Dec</span><span class="gone">Ended</span></div></a>
       <a class="ds-tile" href="/walk-to-table-vol-1"><img src="/walk-to-table-vol-1-tile.webp" alt="A flower in a bottle on the grass, from Walk To Table Vol 1" width="1080" height="1350" loading="lazy">
         <div class="ds-ov"><span>Walk To Table Vol 1<br>Seseh · Sun 22 Nov</span><span class="gone">All claimed</span></div></a>
       <a class="ds-tile ds-next" href="#join"><div class="ds-next-in"><small>Next drop</small><b>The list hears first</b><span class="ds-btn">Join the list</span></div></a>
@@ -1323,7 +1323,7 @@
     if(!em || em.indexOf('@')<0){ m.textContent='A valid email, please.'; return; }
     var main=document.getElementById('signup'), me=document.getElementById('email');
     if(main && me){ me.value=em; if(main.requestSubmit) main.requestSubmit(); else main.dispatchEvent(new Event('submit',{cancelable:true})); }
-    m.textContent="You're on the list. We'll tell you before the first drop."; setTimeout(close,2200);
+    m.textContent="You're on the list. We'll tell you before the next drop."; setTimeout(close,2200);
   });
 })();
 </script>
@@ -1342,16 +1342,6 @@
     e.preventDefault(); try{history.replaceState(null,'','#join');}catch(x){}
     go(t);
   });
-})();
-</script>
-<script>
-/* front page Sidequest 01 tile: keep the list key, show the drop's state */
-(function(){
-  var q = new URLSearchParams(location.search).get('k'), a = document.getElementById('fp-sq01'), s = document.getElementById('fp-sq01s'); if (!a) return;
-  if (q) a.href += '?k=' + encodeURIComponent(q);
-  var OPENS = Date.UTC(2026,11,6,3,11), CLOSES = Date.UTC(2026,11,12,15,59,59);
-  function upd(){ var t = Date.now(); s.innerHTML = t < OPENS ? 'Opens 6 Dec · 11:11' : t <= CLOSES ? '<i class="live"></i>Live till 12 Dec' : 'Closed'; }
-  upd(); setInterval(upd, 30000);
 })();
 </script>
 </body>

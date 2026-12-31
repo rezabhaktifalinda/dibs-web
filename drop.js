@@ -18,6 +18,9 @@
    To check how each state looks (phone or Mac), add one of these to the address:
      ?preview=countdown   ?preview=list   ?preview=live   ?preview=claimed
 */
+window.DIBS_DROP = null;   // no drop scheduled
+
+/* Copy this for the next drop (this was drop 002, ended 13 Dec 2026):
 window.DIBS_DROP = {
   name: 'Sidequest 01',
   date: '2026-12-06',
@@ -26,9 +29,10 @@ window.DIBS_DROP = {
   title: 'A slow Sunday in Ubud',
   image: '/sidequest-01/tile.webp',
   place: 'Kula Mani · Sun 13 Dec',
-  closes: '2026-12-12T23:59:59+08:00',   // optional: after this the drop shows as closed
+  closes: '2026-12-12T23:59:59+08:00',
   claimed: false
 };
+*/
 window.DIBS_LIST_KEY = 'calldibs';
 
 (function(){

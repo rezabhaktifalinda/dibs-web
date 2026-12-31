@@ -2,5 +2,12 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/dibs", "destination": "/", "permanent": false }
-  ]
+  ],
+  "schedules": {
+    "database-keep-alive": {
+      "schedule": "0 */6 * * *",
+      "path": "/api/keep-alive",
+      "requestMethod": "GET"
+    }
+  }
 }
